@@ -16,15 +16,19 @@
 </head>
 
 <body>
-    <header class="hero">
+    <header>
         <nav aria-label="Sections">
             <a href="#projects">Projects</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
         </nav>
 
+        <div class="hero">
+
         <img
+            class="back"
             src="assets/image-1.jpg"
+            width="2000" height="1544"
             alt="Aerial view of a ski mountain with trails running from summit to base lodge"
         >
 
@@ -35,26 +39,13 @@
         </p>
         <h1>Sawyer Rooney</h1>
 
-        <img class="front" src="assets/image-2.webp" alt="">
+        <img class="front" src="assets/image-2.webp" alt="" width="2000" height="1544">
+        </div>
     </header>
 
     <main>
         <section class="course" id="projects">
             <h2>On the course</h2>
-
-            <svg
-                class="tracks"
-                viewBox="0 0 100 600"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-            >
-                <path d="M50 0C50 25 43 25 43 50S57 120 57 150 43 220 43 250 57 320 57 350 43 420 43 450 57 520 57 550 50 590 50 600"/>
-                <path
-                    d="M50 0C50 25 43 25 43 50S57 120 57 150 43 220 43 250 57 320 57 350 43 420 43 450 57 520 57 550 50 590 50 600"
-                    transform="translate(1.2 0)"
-                />
-            </svg>
-
             <ol>
                 <li>
                     <a
@@ -65,6 +56,14 @@
                     >
                         <h3>MNIST neural network</h3>
                     </a>
+                    <figure class="shots digits">
+                        <div><img src="assets/projects/mnist-1.webp" alt="Hand-drawn digit 5" width="240" height="240" loading="lazy"><span>→ 5</span></div>
+                        <div><img src="assets/projects/mnist-2.webp" alt="Hand-drawn digit 9" width="240" height="240" loading="lazy"><span>→ 9</span></div>
+                        <div><img src="assets/projects/mnist-5a.webp" alt="Hand-drawn digit 0" width="240" height="240" loading="lazy"><span>→ 0</span></div>
+                        <div><img src="assets/projects/mnist-2b.webp" alt="Hand-drawn digit 8" width="240" height="240" loading="lazy"><span>→ 8</span></div>
+                        <div><img src="assets/projects/mnist-5b.webp" alt="Hand-drawn digit 2" width="240" height="240" loading="lazy"><span>→ 2</span></div>
+                        <figcaption>My drawings and what the network predicted</figcaption>
+                    </figure>
                     <p>
                         A handwritten digit classifier with the math written out in NumPy:
                         He initialization, ReLU and softmax layers, backpropagation and
@@ -82,6 +81,10 @@
                     >
                         <h3>Connect-4 AI</h3>
                     </a>
+                    <figure class="shots single">
+                        <div><img src="assets/projects/connect4.webp" alt="Connect Four board partway through a game" width="600" height="600" loading="lazy"></div>
+                        <figcaption>The game board</figcaption>
+                    </figure>
                     <p>
                         A playable game with an opponent that searches 14 moves deep using
                         minimax, with alpha-beta pruning and move ordering to skip dead ends.
@@ -98,6 +101,12 @@
                     >
                         <h3>Pathfinding visualizer</h3>
                     </a>
+                    <figure class="shots trio">
+                        <div><img src="assets/projects/path-bfs.webp" alt="Road map showing the nodes explored by BFS" width="240" height="295" loading="lazy"><span><b>BFS</b> 16,109 pops</span></div>
+                        <div><img src="assets/projects/path-dijkstra.webp" alt="Road map showing the nodes explored by Dijkstra" width="240" height="295" loading="lazy"><span><b>Dijkstra</b> 23,416 pops</span></div>
+                        <div><img src="assets/projects/path-astar.webp" alt="Road map showing the nodes explored by A*" width="240" height="295" loading="lazy"><span><b>A*</b> 10,328 pops</span></div>
+                        <figcaption>Same route on the Kennebec map. Colored dots are explored nodes.</figcaption>
+                    </figure>
                     <p>
                         Breadth-first search, Dijkstra and A* compared side by side on real
                         graph data, including maps of Romania and the Kennebec area.
@@ -130,6 +139,11 @@
                     >
                         <h3>SVD image compression</h3>
                     </a>
+                    <figure class="shots pair">
+                        <div><img src="assets/projects/svd-original.webp" alt="Original photo of a cat" width="600" height="600" loading="lazy"><span>Original</span></div>
+                        <div><img src="assets/projects/svd-compressed.webp" alt="The same photo rebuilt from 40 singular values" width="600" height="600" loading="lazy"><span>k = 40</span></div>
+                        <figcaption>Input and output</figcaption>
+                    </figure>
                     <p>
                         Shrinks a photo’s information by keeping only the 40 largest
                         singular values of each color channel.
@@ -146,6 +160,10 @@
                     >
                         <h3>QR polynomial solver</h3>
                     </a>
+                    <figure class="shots single wide">
+                        <div><img src="assets/projects/qr.webp" alt="Plot of a degree 7 polynomial with its roots marked at 1 through 7" width="720" height="432" loading="lazy"></div>
+                        <figcaption>Roots found for a degree-7 example: 1 to 7</figcaption>
+                    </figure>
                     <p>
                         Finds a polynomial’s roots by building its companion matrix and
                         solving for the eigenvalues with QR iteration.
@@ -157,6 +175,7 @@
 
         <img
             class="pano"
+            width="1920" height="712" loading="lazy"
             src="assets/image-3.jpg"
             alt="Wide aerial view of a ski resort spread across a long ridge"
         >
@@ -172,6 +191,7 @@
 
             <img
                 src="assets/image-4.jpg"
+                width="960" height="620" loading="lazy"
                 alt="Snow-covered evergreens overlooking ski trails and distant hills"
             >
         </section>
@@ -180,14 +200,30 @@
     <footer id="contact">
         <div class="finish">
             <h2>Finish</h2>
-            <a
-                href="https://github.com/sawyerrooney"
-                target="_blank"
-                rel="noopener"
-            >
+            <p>Send me a note and it goes straight to my inbox.</p>
+
+            <form id="contact-form" action="https://formsubmit.co/sawyer_r@mit.edu" method="POST">
+                <label for="name">Name</label>
+                <input id="name" name="name" autocomplete="name" required>
+
+                <label for="email">Your email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="hidden" name="_subject" value="Message from your portfolio">
+
+                <button type="submit">Send message</button>
+                <p id="form-status" role="status"></p>
+            </form>
+
+            <a href="https://github.com/sawyerrooney" target="_blank" rel="noopener">
                 See my code on GitHub
             </a>
         </div>
     </footer>
+    <script src="contact.js"></script>
 </body>
 </html>

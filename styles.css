@@ -13,6 +13,10 @@
     --blue: #0047bb;
 
     color-scheme: light;
+
+    /* Gate hardware, shared by the GS and finish poles */
+    --pole-shine: linear-gradient(90deg, rgb(0 0 0 / 35%), rgb(255 255 255 / 45%) 35%, transparent 60%, rgb(0 0 0 / 30%));
+    --pole-hinge: linear-gradient(transparent calc(100% - 14px), #111 0 calc(100% - 10px), #555 0 calc(100% - 8px), #111 0);
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -80,6 +84,12 @@ nav {
     height: 100%;
 }
 
+/* Soften the top edge of the sky into the white space above it */
+.hero .back {
+    -webkit-mask-image: linear-gradient(transparent, #000 10%);
+    mask-image: linear-gradient(transparent, #000 10%);
+}
+
 .hero .front {
     pointer-events: none;
 }
@@ -93,13 +103,15 @@ nav {
     white-space: nowrap;
 }
 
+/* The subtitle's bottom edge is pinned just above the name at every width */
 .hero p {
     font-family: monospace;
     position: absolute;
-    top: 12.5cqw;
+    top: 14cqw;
+    transform: translateY(-100%);
     width: 100%;
     text-align: center;
-    font-size: max(0.75rem, 2cqw);
+    font-size: clamp(0.7rem, 2cqw, 2rem);
 }
 
 .hero p .keyword {
@@ -111,17 +123,15 @@ nav {
 }
 
 nav {
-    position: absolute;
-    z-index: 2;
-    top: 1.5cqw;
     display: flex;
     justify-content: center;
-    gap: 6cqw;
-    width: 100%;
-    font-size: max(0.95rem, 1.8cqw);
+    gap: clamp(2rem, 6vw, 6rem);
+    padding: 1.5rem 1rem 0.5rem;
+    font-size: clamp(1.15rem, 1.8vw, 1.8rem);
 }
 
 nav a {
+    padding: 0.4rem 0 0.1rem;
     border-bottom: 3px solid var(--red);
     text-decoration: none;
 }
@@ -130,7 +140,7 @@ nav a:nth-child(even) {
     border-color: var(--blue);
 }
 
-/* Project course and slalom gates
+/* Project course and GS gates
    -------------------------------------------------------------------------- */
 
 h2 {
@@ -145,37 +155,8 @@ h2 {
     padding: 0 1.25rem 3rem;
 }
 
-.tracks {
-    position: absolute;
-    top: 7rem;
-    left: 0;
-    width: 100%;
-    height: calc(100% - 7rem);
-    fill: none;
-    stroke: #c3c8cf;
-    stroke-width: 2;
-    -webkit-mask-image: linear-gradient(
-        transparent,
-        #000 8%,
-        #000 85%,
-        transparent
-    );
-    mask-image: linear-gradient(
-        transparent,
-        #000 8%,
-        #000 85%,
-        transparent
-    );
-}
-
-.tracks path {
-    vector-effect: non-scaling-stroke;
-}
-
 ol {
     position: relative;
-    display: grid;
-    grid-auto-rows: 1fr;
     margin-top: 3rem;
     list-style: none;
 }
@@ -183,8 +164,8 @@ ol {
 li {
     --c: var(--blue);
 
-    align-self: center;
-    width: 40%;
+    position: relative;
+    width: 42%;
     padding: 1.5rem 0;
 }
 
@@ -194,49 +175,121 @@ li:nth-child(even) {
     margin-left: auto;
 }
 
+/* GS gate: a fabric panel slung between two hinged poles */
 .gate {
     position: relative;
     display: block;
     min-height: 6.5rem;
-    margin: 0 6px 3.2rem;
+    margin: 0 9px 3.2rem;
     padding: 1.1rem 1.25rem;
-    background: var(--c);
+    background:
+        linear-gradient(105deg, transparent 20%, rgb(255 255 255 / 14%) 38%, transparent 55%, rgb(0 0 0 / 14%) 80%, transparent),
+        var(--c);
+    box-shadow: 0 6px 10px -6px rgb(0 0 0 / 45%);
     color: #fff;
     text-align: center;
     text-decoration: none;
     align-content: center;
     transform-origin: 50% calc(100% + 3rem);
     transition: transform 0.2s;
-    clip-path: none;
 }
 
+/* Stitched hem */
 .gate h3 {
-    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    padding: 0.5rem 0;
+    border-block: 1px dashed rgb(255 255 255 / 55%);
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
 }
 
 .gate::before,
-.gate::after {
+.gate::after,
+.finish::before,
+.finish::after {
     position: absolute;
-    top: -10px;
-    bottom: -3rem;
-    width: 6px;
-    border: 1px solid #000;
-    border-radius: 3px;
-    background: var(--c);
+    width: 9px;
+    border-radius: 5px 5px 2px 2px;
+    background: var(--pole-hinge), var(--pole-shine), var(--c);
     content: "";
 }
 
+/* Shadow where each pole meets the snow */
+.gate::before,
+.gate::after {
+    top: -12px;
+    bottom: -3rem;
+    box-shadow: 0 5px 5px -3px rgb(0 0 0 / 35%);
+}
+
 .gate::before {
-    left: -6px;
+    left: -9px;
 }
 
 .gate::after {
-    right: -6px;
+    right: -9px;
 }
 
 .gate:hover,
 .gate:focus-visible {
     transform: skewX(-7deg);
+}
+
+/* Neighbouring gates overlap vertically, as on a real course */
+@media (min-width: 701px) {
+    li + li {
+        margin-top: -6rem;
+    }
+}
+
+/* Project visuals, hung between the gate poles */
+.shots {
+    display: grid;
+    gap: 0.5rem;
+    margin: -1.6rem 0 1rem;
+    padding: 0 0.6rem;
+    text-align: center;
+}
+
+.shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.shots span,
+figcaption {
+    display: block;
+    font-size: 0.85rem;
+}
+
+figcaption {
+    grid-column: 1 / -1;
+    color: var(--mute);
+}
+
+.digits {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.trio {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.trio img {
+    border: 1px solid #ccc;
+}
+
+.pair {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.single img {
+    max-width: 18rem;
+    margin: auto;
+}
+
+.single.wide img {
+    max-width: 100%;
 }
 
 li p {
@@ -255,6 +308,7 @@ small {
 
 .pano {
     display: block;
+    height: auto;
     width: 100%;
 }
 
@@ -280,10 +334,11 @@ small {
 .about img {
     display: block;
     width: 100%;
+    height: auto;
     margin-top: 1rem;
 }
 
-/* Footer
+/* Footer and contact form
    -------------------------------------------------------------------------- */
 
 footer {
@@ -292,56 +347,160 @@ footer {
 }
 
 .finish {
+    --c: var(--blue);
+
     position: relative;
-    max-width: 30rem;
+    max-width: 34rem;
     margin: auto;
-    padding: 3rem 2rem 4rem;
+    padding: 0 2rem 3rem;
 }
 
 .finish::before,
 .finish::after {
-    position: absolute;
-    top: 0;
+    top: -12px;
     bottom: 0;
     left: 0;
-    width: 10px;
-    border-radius: 5px 5px 2px 2px;
-    background: linear-gradient(
-        var(--blue) calc(100% - 1.25rem),
-        var(--ink) 0
-    );
-    content: "";
+    box-shadow: 0 5px 5px -3px rgb(0 0 0 / 35%);
 }
 
 .finish::after {
+    --c: var(--red);
+
     right: 0;
     left: auto;
 }
 
-.finish a {
-    display: inline-block;
-    margin-top: 2.5rem;
-    padding: 0.8rem 1.8rem;
+/* Finish banner, cut from the same fabric as the GS panels */
+.finish h2 {
+    margin: 0 -1.45rem;
+    padding: 0.8rem 0;
     background: var(--ink);
+    box-shadow: 0 6px 10px -6px rgb(0 0 0 / 45%);
     color: #fff;
-    font: 600 1.4rem "Barlow Condensed", sans-serif;
-    text-decoration: none;
+}
+
+.finish > p {
+    margin-top: 1rem;
+}
+
+form {
+    margin-top: 1.5rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-top: 0.9rem;
+    font-weight: 500;
+}
+
+input,
+textarea {
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.7rem 0.8rem;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    font: inherit;
+    font-size: 1rem; /* 16px stops iOS zooming on focus */
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.trap {
+    display: none;
+}
+
+button {
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 0.8rem;
+    border: 0;
+    background: var(--red);
+    color: #fff;
+    font: italic 800 1.4rem "Barlow Condensed", "Arial Narrow", sans-serif;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#form-status {
+    margin-top: 0.75rem;
+    text-align: center;
+}
+
+.finish > a {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-weight: 500;
 }
 
 /* Responsive layout
    -------------------------------------------------------------------------- */
 
 @media (max-width: 700px) {
-    li,
-    li:nth-child(even) {
-        width: 100%;
+    .course {
+        margin-top: 0.75rem;
     }
 
-    .tracks {
-        display: none;
+    li + li {
+        margin-top: 0;
     }
 
     ol {
-        grid-auto-rows: auto;
+        margin-top: 1.5rem;
+    }
+
+    li,
+    li:nth-child(even) {
+        width: 100%;
+        max-width: 28rem;
+        margin-inline: auto;
+        padding: 1.25rem 0;
+    }
+
+    .gate {
+        min-height: 4.5rem;
+        margin-bottom: 1.5rem;
+        padding: 0.8rem 1rem;
+    }
+
+    .gate::before,
+    .gate::after {
+        bottom: -1rem;
+    }
+
+    .shots {
+        margin-top: 0;
+    }
+
+    .pano {
+        height: 55vw;
+        object-fit: cover;
+    }
+
+    .about img {
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+
+    footer {
+        padding-inline: 0.75rem;
+    }
+
+    .finish {
+        padding-inline: 1.5rem;
     }
 }
