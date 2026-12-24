@@ -94,9 +94,7 @@ nav {
 }
 
 .hero p {
-   .code-text {
-     font-family: "Courier New", Courier, "Lucida Console", Monaco, monospace;
-      }
+    font-family: monospace;
     position: absolute;
     top: 12.5cqw;
     width: 100%;
