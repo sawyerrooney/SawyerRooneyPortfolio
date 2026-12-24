@@ -11,11 +11,10 @@ form.addEventListener("submit", async (event) => {
 
     button.disabled = true;
     button.textContent = "Sending...";
-    status.textContent = "Sending your message...";
+    status.textContent = "Sending...";
 
     try {
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData.entries());
+        const data = Object.fromEntries(new FormData(form).entries());
 
         const response = await fetch(
             "https://formsubmit.co/ajax/sawyer_r@mit.edu",
@@ -29,26 +28,36 @@ form.addEventListener("submit", async (event) => {
             }
         );
 
-        const result = await response.json();
+        const responseText = await response.text();
+
+        console.log("HTTP status:", response.status);
+        console.log("Raw response:", responseText);
+
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch {
+            throw new Error(
+                `Invalid server response (HTTP ${response.status}): ${responseText}`
+            );
+        }
+
+        console.log("FormSubmit response:", result);
 
         if (!response.ok || String(result.success) !== "true") {
             throw new Error(
-                result.message || "FormSubmit rejected the message."
+                result.message || JSON.stringify(result)
             );
         }
 
         form.reset();
-
         status.textContent = "Message sent successfully!";
-        status.className = "success";
 
     } catch (error) {
-        console.error("Contact form error:", error);
+        console.error("EMAIL ERROR:", error);
 
-        status.textContent =
-            "Unable to send your message. Please email sawyer_r@mit.edu directly.";
-
-        status.className = "error";
+        status.textContent = "Error: " + error.message;
 
     } finally {
         button.disabled = false;
