@@ -1,0 +1,338 @@
+/* ==========================================================================
+   Sawyer Rooney — Engineering Portfolio
+   ========================================================================== */
+
+/* Theme and reset
+   -------------------------------------------------------------------------- */
+
+:root {
+    --snow: #fff;
+    --ink: #000;
+    --mute: #444;
+    --red: #d0112b;
+    --blue: #0047bb;
+
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+body {
+    background: var(--snow);
+    color: var(--ink);
+    font: 400 1.05rem / 1.55 Barlow, system-ui, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px;
+}
+
+/* Shared typography
+   -------------------------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+nav {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    line-height: 0.95;
+}
+
+/* Hero
+   -------------------------------------------------------------------------- */
+
+.hero {
+    position: relative;
+    aspect-ratio: 2000 / 1544;
+    container-type: inline-size;
+}
+
+.hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero .front {
+    pointer-events: none;
+}
+
+.hero h1 {
+    position: absolute;
+    top: 16cqw;
+    width: 100%;
+    text-align: center;
+    font-size: 17.5cqw;
+    white-space: nowrap;
+}
+
+.hero p {
+    position: absolute;
+    top: 12.5cqw;
+    width: 100%;
+    text-align: center;
+    font-size: max(0.75rem, 2cqw);
+}
+
+nav {
+    position: absolute;
+    z-index: 2;
+    top: 1.5cqw;
+    display: flex;
+    justify-content: center;
+    gap: 6cqw;
+    width: 100%;
+    font-size: max(0.95rem, 1.8cqw);
+}
+
+nav a {
+    border-bottom: 3px solid var(--red);
+    text-decoration: none;
+}
+
+nav a:nth-child(even) {
+    border-color: var(--blue);
+}
+
+/* Project course and slalom gates
+   -------------------------------------------------------------------------- */
+
+h2 {
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    text-align: center;
+}
+
+.course {
+    position: relative;
+    max-width: 66rem;
+    margin: -4vw auto 0;
+    padding: 0 1.25rem 3rem;
+}
+
+.tracks {
+    position: absolute;
+    top: 7rem;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 7rem);
+    fill: none;
+    stroke: #c3c8cf;
+    stroke-width: 2;
+    -webkit-mask-image: linear-gradient(
+        transparent,
+        #000 8%,
+        #000 85%,
+        transparent
+    );
+    mask-image: linear-gradient(
+        transparent,
+        #000 8%,
+        #000 85%,
+        transparent
+    );
+}
+
+.tracks path {
+    vector-effect: non-scaling-stroke;
+}
+
+ol {
+    position: relative;
+    display: grid;
+    grid-auto-rows: 1fr;
+    margin-top: 3rem;
+    list-style: none;
+}
+
+li {
+    --c: var(--blue);
+
+    align-self: center;
+    width: 40%;
+    padding: 1.5rem 0;
+}
+
+li:nth-child(even) {
+    --c: var(--red);
+
+    margin-left: auto;
+}
+
+.gate {
+    position: relative;
+    display: block;
+    min-height: 6.5rem;
+    margin: 0 6px 3.2rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--c);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    align-content: center;
+    transform-origin: 50% calc(100% + 3rem);
+    transition: transform 0.2s;
+    clip-path: none;
+}
+
+.gate h3 {
+    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+}
+
+.gate::before,
+.gate::after {
+    position: absolute;
+    top: -10px;
+    bottom: -3rem;
+    width: 6px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    background: var(--c);
+    content: "";
+}
+
+.gate::before {
+    left: -6px;
+}
+
+.gate::after {
+    right: -6px;
+}
+
+.gate:hover,
+.gate:focus-visible {
+    transform: skewX(-7deg);
+}
+
+li p {
+    text-align: center;
+}
+
+small {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--mute);
+    text-align: center;
+}
+
+/* Mountain panorama and about section
+   -------------------------------------------------------------------------- */
+
+.pano {
+    display: block;
+    width: 100%;
+}
+
+.about {
+    position: relative;
+    padding-top: 3rem;
+    text-align: center;
+}
+
+.about .text {
+    position: relative;
+    z-index: 1;
+    max-width: 36rem;
+    margin: auto;
+    padding: 0 1.25rem;
+    font-size: 1.2rem;
+}
+
+.about p {
+    margin-top: 1rem;
+}
+
+.about img {
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+/* Footer
+   -------------------------------------------------------------------------- */
+
+footer {
+    padding: 3rem 1.25rem 5rem;
+    text-align: center;
+}
+
+.finish {
+    position: relative;
+    max-width: 30rem;
+    margin: auto;
+    padding: 3rem 2rem 4rem;
+}
+
+.finish::before,
+.finish::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 10px;
+    border-radius: 5px 5px 2px 2px;
+    background: linear-gradient(
+        var(--blue) calc(100% - 1.25rem),
+        var(--ink) 0
+    );
+    content: "";
+}
+
+.finish::after {
+    right: 0;
+    left: auto;
+}
+
+.finish a {
+    display: inline-block;
+    margin-top: 2.5rem;
+    padding: 0.8rem 1.8rem;
+    background: var(--ink);
+    color: #fff;
+    font: 600 1.4rem "Barlow Condensed", sans-serif;
+    text-decoration: none;
+}
+
+/* Responsive layout
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 700px) {
+    li,
+    li:nth-child(even) {
+        width: 100%;
+    }
+
+    .tracks {
+        display: none;
+    }
+
+    ol {
+        grid-auto-rows: auto;
+    }
+}
