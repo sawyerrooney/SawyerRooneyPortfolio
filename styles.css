@@ -102,6 +102,14 @@ nav {
     font-size: max(0.75rem, 2cqw);
 }
 
+.hero p .keyword {
+    color: #e53935; /* splash red */
+}
+
+.hero p .method {
+    color: #2878c8; /* splash blue */
+}
+
 nav {
     position: absolute;
     z-index: 2;
