@@ -7,8 +7,8 @@
   --background: #ffffff;
   --surface: #f4f6f8;      /* light gray behind alternating sections */
   --border: #dde2e8;
-  --accent: #1d4ed8;       /* links and buttons */
-  --accent-dark: #163a9e;  /* buttons on hover */
+  --accent: #FB3640;       /* links and buttons */
+  --accent-dark: #0A2463;  /* buttons on hover */
   --radius: 8px;
   --page-width: 1000px;
 }
