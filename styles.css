@@ -846,3 +846,38 @@ th:first-child {
     margin-top: -4rem;
     padding-top: 0;
 }
+
+/* Larger navigation, sitting closer to the hero */
+header nav {
+    position: relative;
+    z-index: 2;
+    gap: 0.25rem clamp(1rem, 2.4vw, 2.25rem);
+    font-size: clamp(1.3rem, 2.4vw, 2.1rem);
+}
+
+.hero {
+    margin-top: -4vw;
+}
+
+.page-head {
+    height: clamp(12rem, 40vw, 34rem);
+}
+
+.page-head.education {
+    object-position: 50% 30%;
+}
+
+.page-head.experience {
+    object-position: 50% 25%;
+}
+
+.page {
+    margin-top: -5rem;
+}
+
+@media (max-width: 600px) {
+    header nav {
+        gap: 0.2rem 0.9rem;
+        font-size: 1.2rem;
+    }
+}
