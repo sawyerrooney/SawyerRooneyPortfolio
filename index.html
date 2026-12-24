@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sawyer Rooney | Engineering Portfolio</title>
+  <meta name="description" content="Engineering portfolio of Sawyer Rooney, MIT student: projects in algorithms, machine learning and numerical methods.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation: this block appears in index.html and contact.html. Edit both. -->
+  <header class="site-header">
+    <nav class="container nav">
+      <a class="brand" href="index.html">Sawyer Rooney</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="hero">
+      <div class="container">
+        <h1>Sawyer Rooney</h1>
+        <p class="subtitle">MIT student &middot; <span class="todo">[Your major]</span></p>
+        <p class="lede">
+          I write Python to explore algorithms, machine learning and numerical methods,
+          from a neural network built in NumPy to a Connect Four opponent.
+        </p>
+        <p class="lede">
+          <span class="todo">[Add 1&ndash;2 sentences: what interests you most and what you are looking for, such as a summer internship or research position.]</span>
+        </p>
+        <div class="buttons">
+          <a class="button" href="#projects">View projects</a>
+          <a class="button button-outline" href="contact.html">Contact me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+
+        <!-- To add a project, copy one <article class="card"> block and edit it. -->
+        <div class="card-grid">
+          <!-- Pathfinding: BFS, Dijkstra and A* -->
+          <article class="card">
+            <img class="card-media" src="images/pathfinding.jpg" alt="Three maps showing how much of the road graph BFS, Dijkstra and A* each explored" width="1200" height="600" loading="lazy">
+            <div class="card-body">
+              <h3>Pathfinding: BFS, Dijkstra and A*</h3>
+              <p>Compares three search algorithms on a map graph with about 104,000 nodes. On the test route, A* found the same shortest path as Dijkstra with 56% fewer queue pops.</p>
+            <p class="note">Adapted from a CIS 454 course assignment.</p>
+              <ul class="tags"><li>Python</li><li>Graph search</li><li>Matplotlib</li></ul>
+              <a class="card-link" href="https://github.com/sawyerrooney/Projects/tree/main/Djikstra%27s%20Algorithm">View code &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Neural network from scratch -->
+          <article class="card">
+            <img class="card-media" src="images/mnist.jpg" alt="Handwritten digits 5, 9 and 8 used to test the network" width="1200" height="600" loading="lazy">
+            <div class="card-body">
+              <h3>Neural network from scratch</h3>
+              <p>A handwritten-digit classifier trained on MNIST. Forward pass, backpropagation and mini-batch gradient descent are written by hand in NumPy.</p>
+              <ul class="tags"><li>Python</li><li>NumPy</li><li>Machine learning</li></ul>
+              <a class="card-link" href="https://github.com/sawyerrooney/Projects/tree/main/MNIST%20Neural%20Network">View code &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Connect Four AI -->
+          <article class="card">
+            <img class="card-media" src="images/connect4.jpg" alt="A Connect Four game in progress" width="1200" height="600" loading="lazy">
+            <div class="card-body">
+              <h3>Connect Four AI</h3>
+              <p>A playable Pygame version of Connect Four. The computer opponent uses minimax with alpha-beta pruning and a custom board evaluation function.</p>
+              <ul class="tags"><li>Python</li><li>Pygame</li><li>Minimax</li></ul>
+              <a class="card-link" href="https://github.com/sawyerrooney/Projects/tree/main/Connect-4%20AI">View code &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Hazardous asteroid classifier -->
+          <article class="card">
+            <div class="card-media card-tile" aria-hidden="true"><span>NASA NeoWs API</span><span>pandas</span><span>Random forest</span></div>
+            <div class="card-body">
+              <h3>Hazardous asteroid classifier</h3>
+              <p>Downloads near-Earth object data from NASA and trains a random forest to flag potentially hazardous asteroids, weighting the rare hazardous class more heavily.</p>
+              <ul class="tags"><li>scikit-learn</li><li>REST API</li><li>Jupyter</li></ul>
+              <a class="card-link" href="https://github.com/sawyerrooney/Projects/tree/main/RFC%20for%20Hazardous%20Asteroids">View code &rarr;</a>
+            </div>
+          </article>
+
+          <!-- SVD image compression -->
+          <article class="card">
+            <img class="card-media" src="images/svd.jpg" alt="A cat photo shown before and after rank-40 compression" width="1200" height="600" loading="lazy">
+            <div class="card-body">
+              <h3>SVD image compression</h3>
+              <p>Compresses a color image by keeping only the 40 largest singular values of each color channel.</p>
+              <ul class="tags"><li>NumPy</li><li>OpenCV</li><li>Linear algebra</li></ul>
+              <a class="card-link" href="https://github.com/sawyerrooney/Projects/tree/main/SVD%20Image%20Compression">View code &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Polynomial root solver -->
+          <article class="card">
+            <div class="card-media card-tile" aria-hidden="true"><span>Polynomial</span><span>Companion matrix</span><span>QR algorithm</span></div>
+            <div class="card-body">
+              <h3>Polynomial root solver</h3>
+              <p>Finds the real roots of a polynomial by building its companion matrix and computing the eigenvalues with the QR algorithm.</p>
+              <ul class="tags"><li>NumPy</li><li>Numerical methods</li></ul>
+              <a class="card-link" href="https://github.com/sawyerrooney/Projects/tree/main/QR%20Factorization%20Polynomial%20Solver">View code &rarr;</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EXPERIENCE ========== -->
+    <section id="experience">
+      <div class="container">
+        <h2>Experience</h2>
+
+        <!-- One <div class="entry"> per job, research role, club or competition. Newest first. -->
+        <div class="entry">
+          <div class="entry-heading">
+            <h3><span class="todo">[Role title]</span></h3>
+            <span class="date"><span class="todo">[Month Year &ndash; Present]</span></span>
+          </div>
+          <p class="org"><span class="todo">[Company, lab or club]</span></p>
+          <ul>
+            <li><span class="todo">[What you built or did, and the result. Use numbers if you can.]</span></li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-heading">
+            <h3>M3 Math Modeling Challenge</h3>
+            <span class="date"><span class="todo">[Year]</span></span>
+          </div>
+          <ul>
+            <li><span class="todo">[Your role, the problem your team modeled, and any result. Delete this entry if you prefer.]</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EDUCATION ========== -->
+    <section id="education">
+      <div class="container">
+        <h2>Education</h2>
+
+        <div class="entry">
+          <div class="entry-heading">
+            <h3>Massachusetts Institute of Technology</h3>
+            <span class="date">Expected <span class="todo">[Year]</span></span>
+          </div>
+          <p class="org"><span class="todo">[Degree and major]</span></p>
+          <p><span class="todo">[Relevant coursework, activities]</span></p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-heading">
+            <h3>University of Maine at Augusta</h3>
+            <span class="date">Spring 2026</span>
+          </div>
+          <p class="org">CIS 454: AI and Advanced Python</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <div>
+            <h3>Languages</h3>
+            <ul class="tags">
+              <li>Python</li>
+              <li><span class="todo">[Others]</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Libraries</h3>
+            <ul class="tags">
+              <li>NumPy</li><li>pandas</li><li>scikit-learn</li><li>Matplotlib</li>
+              <li>OpenCV</li><li>Pillow</li><li>Pygame</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Topics</h3>
+            <ul class="tags">
+              <li>Neural networks</li><li>Random forests</li><li>Graph search</li>
+              <li>Game AI</li><li>Linear algebra</li><li>REST APIs</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <ul class="tags">
+              <li>Git &amp; GitHub</li><li>Jupyter</li>
+              <li><span class="todo">[CAD, lab or hardware tools]</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; Sawyer Rooney &middot; <a href="https://github.com/sawyerrooney">GitHub</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

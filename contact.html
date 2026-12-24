@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Sawyer Rooney</title>
+  <meta name="description" content="Send Sawyer Rooney a message or find other ways to get in touch.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation: this block appears in index.html and contact.html. Edit both. -->
+  <header class="site-header">
+    <nav class="container nav">
+      <a class="brand" href="index.html">Sawyer Rooney</a>
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div class="container contact-grid">
+
+        <!-- ========== EMAIL FORM ========== -->
+        <div>
+          <h1>Contact me</h1>
+          <p>Send a message here and it goes straight to my inbox.</p>
+
+          <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <!-- SETUP: paste your free key from https://web3forms.com below -->
+            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+            <input type="hidden" name="from_name" value="Portfolio contact form">
+
+            <!-- Spam trap: people never see this, but bots tick it -->
+            <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
+
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+
+            <button class="button" type="submit">Send message</button>
+            <p id="form-status" role="status"></p>
+          </form>
+        </div>
+
+        <!-- ========== OTHER LINKS ========== -->
+        <aside>
+          <h2>Elsewhere</h2>
+          <ul class="contact-links">
+            <li>
+              <strong>Email</strong>
+              <!-- Replace YOUR_EMAIL in both places -->
+              <a href="mailto:YOUR_EMAIL"><span class="todo">[YOUR_EMAIL]</span></a>
+            </li>
+            <li>
+              <strong>GitHub</strong>
+              <a href="https://github.com/sawyerrooney">github.com/sawyerrooney</a>
+            </li>
+            <li>
+              <strong>LinkedIn</strong>
+              <!-- Replace YOUR_LINKEDIN in both places -->
+              <a href="https://www.linkedin.com/in/YOUR_LINKEDIN"><span class="todo">[linkedin.com/in/YOUR_LINKEDIN]</span></a>
+            </li>
+          </ul>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; Sawyer Rooney &middot; <a href="https://github.com/sawyerrooney">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="js/contact.js"></script>
+</body>
+</html>
