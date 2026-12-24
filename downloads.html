@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Download Sawyer Rooney’s resume and project code.">
+    <title>Downloads | Sawyer Rooney</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="about.html">About</a>
+            <a href="education.html">Education</a>
+            <a href="experience.html">Experience</a>
+            <a href="skills.html">Skills</a>
+            <a href="downloads.html" aria-current="page">Downloads</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="banner blue"><h1>Downloads</h1></div>
+        <ul class="downloads">
+            <li>
+                <div><h2>Resume</h2><p>PDF</p></div>
+                <a class="button" data-file="assets/downloads/resume.pdf" download="Sawyer-Rooney-Resume.pdf" hidden>Download resume</a>
+                <p class="pending">Not posted yet</p>
+            </li>
+            <li>
+                <div><h2>Project code</h2><p>All six projects, ZIP</p></div>
+                <a class="button" href="https://github.com/sawyerrooney/Projects/archive/HEAD.zip">Download code</a>
+            </li>
+        </ul>
+        <script>
+            // Turns on each download button once its file exists in the site folder
+            document.querySelectorAll("[data-file]").forEach(async (link) => {
+                const response = await fetch(link.dataset.file, { method: "HEAD" }).catch(() => null);
+                if (!response?.ok) return;
+                link.href = link.dataset.file;
+                link.hidden = false;
+                link.nextElementSibling.remove();
+            });
+        </script>
+    </main>
+
+    <footer class="page-footer">
+        <a href="index.html#contact">Send me a note</a>
+        <a href="https://github.com/sawyerrooney" target="_blank" rel="noopener">See my code on GitHub</a>
+    </footer>
+</body>
+</html>

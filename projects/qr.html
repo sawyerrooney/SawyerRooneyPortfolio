@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Finding the roots of a polynomial by turning it into an eigenvalue problem.">
+    <title>QR polynomial solver | Sawyer Rooney</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <nav aria-label="Main">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="../about.html">About</a>
+            <a href="../education.html">Education</a>
+            <a href="../experience.html">Experience</a>
+            <a href="../skills.html">Skills</a>
+            <a href="../downloads.html">Downloads</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="banner red"><h1>QR polynomial solver</h1></div>
+        <article class="prose">
+            <p class="lead">Finding the roots of a polynomial by turning it into an eigenvalue problem.</p>
+            <div class="gallery one wide"><figure><img src="../assets/projects/qr.webp" alt="Plot of a degree 7 polynomial with its roots marked at 1 through 7" width="720" height="432"></figure></div>
+            <h2>How it works</h2>
+            <ul>
+                <li>The coefficients form a companion matrix whose eigenvalues are the polynomial’s roots.</li>
+                <li>The matrix is factored into Q and R, multiplied back as RQ, and the step is repeated 1,000 times.</li>
+                <li>The diagonal converges to the eigenvalues. For the degree-7 test polynomial, it returns the roots 1 through 7.</li>
+            </ul>
+            <p>This unshifted version reads roots off the diagonal, so it is not suited to polynomials with complex roots.</p>
+            <h2>Run it</h2>
+            <pre><code>git clone https://github.com/sawyerrooney/Projects
+cd Projects
+pip install -r requirements.txt
+cd "QR Factorization Polynomial Solver"
+python QRFactorization.py</code></pre>
+            <p>Change the <code>coeffs</code> list to solve a different polynomial.</p>
+            <p><a class="button" href="https://github.com/sawyerrooney/Projects/tree/HEAD/QR%20Factorization%20Polynomial%20Solver" target="_blank" rel="noopener">View the code on GitHub</a></p>
+        </article>
+        <nav class="pager" aria-label="More projects">
+            <a href="svd.html">Previous: SVD image compression</a>
+            <a href="mnist.html">Next: MNIST neural network</a>
+        </nav>
+    </main>
+
+    <footer class="page-footer">
+        <a href="../index.html#contact">Send me a note</a>
+        <a href="https://github.com/sawyerrooney" target="_blank" rel="noopener">See my code on GitHub</a>
+    </footer>
+</body>
+</html>

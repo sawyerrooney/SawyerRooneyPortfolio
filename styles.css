@@ -118,22 +118,48 @@ nav {
     color: #2878c8; /* splash blue */
 }
 
-nav {
+header nav {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: clamp(2rem, 6vw, 6rem);
+    gap: 0.5rem clamp(1.1rem, 3.5vw, 3rem);
     padding: 1.5rem 1rem 0.5rem;
-    font-size: clamp(1.15rem, 1.8vw, 1.8rem);
+    font-size: clamp(1.15rem, 1.8vw, 1.6rem);
 }
 
-nav a {
-    padding: 0.4rem 0 0.1rem;
-    border-bottom: 3px solid var(--red);
+/* Each link's bar stays hidden until hover or keyboard focus, then sweeps in */
+header nav a {
+    position: relative;
+    padding: 0.4rem 0 0.4rem;
     text-decoration: none;
 }
 
-nav a:nth-child(even) {
-    border-color: var(--blue);
+header nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: var(--red);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease-out;
+}
+
+header nav a:nth-child(even)::after {
+    background: var(--blue);
+}
+
+header nav a:hover::after,
+header nav a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header nav a::after {
+        transition: none;
+    }
 }
 
 /* Project course and GS gates
@@ -164,14 +190,14 @@ h2 {
     pointer-events: none;
 }
 
-ol {
+.course ol {
     position: relative;
     max-width: min(46rem, 100% - 11rem);
     margin: 6rem auto 0;
     list-style: none;
 }
 
-li {
+.course li {
     --c: var(--blue);
 
     position: relative;
@@ -179,7 +205,7 @@ li {
     padding: 1.5rem 0;
 }
 
-li:nth-child(even) {
+.course li:nth-child(even) {
     --c: var(--red);
 
     margin-left: auto;
@@ -249,7 +275,7 @@ li:nth-child(even) .gate:focus-visible {
 
 /* Space the gates evenly down the hill */
 @media (min-width: 701px) {
-    li {
+    .course li {
         min-height: 29rem;
     }
 }
@@ -295,11 +321,11 @@ li:nth-child(even) .gate:focus-visible {
     max-width: 100%;
 }
 
-li p {
+.course li p {
     text-align: center;
 }
 
-small {
+.course small {
     display: block;
     margin-top: 0.4rem;
     color: var(--mute);
@@ -457,17 +483,17 @@ button:disabled {
         margin-top: 0.75rem;
     }
 
-    li + li {
+    .course li + li {
         margin-top: 0;
     }
 
-    ol {
+    .course ol {
         max-width: none;
         margin-top: 4.5rem;
     }
 
-    li,
-    li:nth-child(even) {
+    .course li,
+    .course li:nth-child(even) {
         width: 100%;
         max-width: 28rem;
         margin-inline: auto;
@@ -501,5 +527,306 @@ button:disabled {
 
     .finish {
         padding-inline: 1.5rem;
+    }
+}
+
+/* Sub-pages
+   -------------------------------------------------------------------------- */
+
+.page {
+    max-width: 52rem;
+    margin: auto;
+    padding: 2.5rem 1.25rem 0;
+}
+
+/* Page title on a gate panel between two poles */
+.banner {
+    --c: var(--blue);
+
+    position: relative;
+    max-width: 36rem;
+    margin: 0 auto 4rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--c);
+    box-shadow: 0 6px 10px -6px rgb(0 0 0 / 45%);
+    color: #fff;
+    text-align: center;
+}
+
+.banner.red {
+    --c: var(--red);
+}
+
+.banner h1 {
+    padding: 0.5rem 0;
+    border-block: 1px dashed rgb(255 255 255 / 55%);
+    font-size: clamp(2.2rem, 7vw, 3.8rem);
+}
+
+.banner::before,
+.banner::after {
+    position: absolute;
+    top: -12px;
+    bottom: -2rem;
+    left: -9px;
+    width: 9px;
+    border-radius: 5px;
+    background: var(--c);
+    content: "";
+}
+
+.banner::after {
+    right: -9px;
+    left: auto;
+}
+
+.prose {
+    max-width: 40rem;
+    margin: auto;
+}
+
+.prose p,
+.prose ul,
+.prose pre,
+.scroll {
+    margin-top: 1rem;
+}
+
+.prose h2 {
+    margin-top: 2.5rem;
+    font-size: 2rem;
+    text-align: left;
+}
+
+.prose ul {
+    padding-left: 1.2rem;
+}
+
+.prose li {
+    margin-top: 0.4rem;
+}
+
+.lead {
+    font-size: 1.25rem;
+}
+
+.gallery {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.gallery figcaption {
+    margin-top: 0.25rem;
+    color: var(--mute);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.five {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.two {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.one {
+    max-width: 22rem;
+    margin-inline: auto;
+}
+
+.one.wide {
+    max-width: none;
+}
+
+pre {
+    overflow-x: auto;
+    padding: 1rem;
+    border-left: 4px solid var(--blue);
+    background: #f2f4f7;
+    font-size: 0.9rem;
+}
+
+.scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+th,
+td {
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid #ccc;
+}
+
+th:first-child {
+    text-align: left;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    background: var(--red);
+    color: #fff;
+    font: italic 800 1.3rem "Barlow Condensed", "Arial Narrow", sans-serif;
+    text-decoration: none;
+}
+
+.button[hidden] {
+    display: none;
+}
+
+.prose > p > .button {
+    margin-top: 1rem;
+}
+
+.pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+    font-weight: 500;
+}
+
+/* Marks text you still need to write */
+.todo {
+    padding: 0.75rem 1rem;
+    border: 2px dashed #888;
+    color: var(--mute);
+}
+
+.profile {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.profile p:first-child {
+    margin-top: 0;
+}
+
+.portrait {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    border: 2px dashed #888;
+    color: var(--mute);
+}
+
+.portrait img {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    object-fit: cover;
+}
+
+.entry h2 {
+    line-height: 1.05;
+}
+
+.when {
+    font-weight: 500;
+}
+
+.prose .when {
+    margin-top: 0.25rem;
+}
+
+.photo {
+    display: block;
+    width: 100%;
+    max-width: 42rem;
+    height: auto;
+    margin: 3rem auto 0;
+    -webkit-mask-image: linear-gradient(#000 82%, transparent);
+    mask-image: linear-gradient(#000 82%, transparent);
+}
+
+.downloads {
+    max-width: 40rem;
+    margin: auto;
+    list-style: none;
+}
+
+.downloads li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-bottom: 2px solid var(--ink);
+}
+
+.downloads h2 {
+    font-size: 2rem;
+    text-align: left;
+}
+
+.pending {
+    color: var(--mute);
+}
+
+.page-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 2.5rem;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .profile {
+        grid-template-columns: 1fr;
+    }
+
+    .portrait {
+        width: 100%;
+        max-width: 16rem;
+        margin: auto;
+    }
+
+    .five {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header nav {
+        gap: 0.25rem 0.9rem;
+        padding-inline: 0.5rem;
+        font-size: 1.05rem;
+    }
+
+    table {
+        font-size: 0.85rem;
+    }
+
+    th,
+    td {
+        padding-inline: 0.25rem;
     }
 }

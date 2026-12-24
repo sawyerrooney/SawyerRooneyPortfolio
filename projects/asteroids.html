@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="A random forest that predicts whether NASA classifies a near-Earth object as potentially hazardous.">
+    <title>Hazardous asteroid classifier | Sawyer Rooney</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <nav aria-label="Main">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="../about.html">About</a>
+            <a href="../education.html">Education</a>
+            <a href="../experience.html">Experience</a>
+            <a href="../skills.html">Skills</a>
+            <a href="../downloads.html">Downloads</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="banner red"><h1>Hazardous asteroid classifier</h1></div>
+        <article class="prose">
+            <p class="lead">A random forest that predicts whether NASA classifies a near-Earth object as potentially hazardous.</p>
+            
+            <h2>How it works</h2>
+            <ul>
+                <li>The notebook pulls about 10,000 objects from NASA’s NeoWs API and loads them into a pandas table.</li>
+                <li>It trains on five features: absolute magnitude, minimum and maximum estimated diameter, relative velocity and miss distance.</li>
+                <li>The forest has 150 trees with a maximum depth of 16, and is tested on a 20% validation split.</li>
+                <li>Hazardous objects are weighted 50 to 1, trading some overall accuracy to miss fewer of them.</li>
+            </ul>
+            <p>The predictions reflect patterns in NASA’s data and are not an independent assessment of impact risk.</p>
+            <h2>Run it</h2>
+            <pre><code>git clone https://github.com/sawyerrooney/Projects
+cd Projects
+pip install -r requirements.txt
+cd "RFC for Hazardous Asteroids"
+jupyter notebook NASA_Asteroid_Hazard_Classifier.ipynb</code></pre>
+            <p>You need a free key from <a href="https://api.nasa.gov">api.nasa.gov</a>, set as <code>NASA_API_KEY</code>.</p>
+            <p><a class="button" href="https://github.com/sawyerrooney/Projects/tree/HEAD/RFC%20for%20Hazardous%20Asteroids" target="_blank" rel="noopener">View the code on GitHub</a></p>
+        </article>
+        <nav class="pager" aria-label="More projects">
+            <a href="pathfinding.html">Previous: Pathfinding visualizer</a>
+            <a href="svd.html">Next: SVD image compression</a>
+        </nav>
+    </main>
+
+    <footer class="page-footer">
+        <a href="../index.html#contact">Send me a note</a>
+        <a href="https://github.com/sawyerrooney" target="_blank" rel="noopener">See my code on GitHub</a>
+    </footer>
+</body>
+</html>
