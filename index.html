@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sawyer Rooney, engineering portfolio</title>
+<meta name="claude:search" content="A ski racing themed engineering portfolio for Sawyer Rooney. Black and white mountain photos with red and blue slalom gates marking Python projects that link to GitHub.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--snow:#fff;--ink:#000;--mute:#444;--red:#d0112b;--blue:#0047bb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--snow);color:var(--ink);font:400 1.05rem/1.55 Barlow,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+h1,h2,h3,nav{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-style:italic;font-weight:800;line-height:.95}
+.hero{position:relative;aspect-ratio:2000/1544;container-type:inline-size}
+.hero img{position:absolute;inset:0;width:100%;height:100%}
+.hero .front{pointer-events:none}
+.hero h1{position:absolute;top:16cqw;width:100%;text-align:center;font-size:17.5cqw;white-space:nowrap}
+.hero p{position:absolute;top:12.5cqw;width:100%;text-align:center;font-size:max(.75rem,2cqw)}
+nav{position:absolute;z-index:2;top:1.5cqw;width:100%;display:flex;justify-content:center;gap:6cqw;font-size:max(.95rem,1.8cqw)}
+nav a{text-decoration:none;border-bottom:3px solid var(--red)}nav a:nth-child(even){border-color:var(--blue)}
+h2{font-size:clamp(2.8rem,8vw,5.5rem);text-align:center}
+.course{position:relative;max-width:66rem;margin:-4vw auto 0;padding:0 1.25rem 3rem}
+.tracks{position:absolute;left:0;top:7rem;width:100%;height:calc(100% - 7rem);fill:none;stroke:#c3c8cf;stroke-width:2;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 85%,transparent)}
+.tracks path{vector-effect:non-scaling-stroke}
+ol{list-style:none;position:relative;display:grid;grid-auto-rows:1fr;margin-top:3rem}
+li{--c:var(--blue);width:40%;padding:1.5rem 0;align-self:center}
+li:nth-child(even){--c:var(--red);margin-left:auto}
+.gate{display:block;position:relative;margin:0 6px 3.2rem;padding:1.1rem 1.25rem;min-height:6.5rem;background:var(--c);color:#fff;text-decoration:none;text-align:center;align-content:center;transform-origin:50% calc(100% + 3rem);transition:transform .2s;clip-path:none}
+.gate h3{font-size:clamp(1.6rem,3.2vw,2.2rem)}
+.gate::before,.gate::after{content:"";position:absolute;top:-10px;bottom:-3rem;width:6px;border-radius:3px;background:var(--c);border:1px solid #000}
+.gate::before{left:-6px}.gate::after{right:-6px}
+.gate:hover,.gate:focus-visible{transform:skewX(-7deg)}
+li p{text-align:center}
+small{display:block;color:var(--mute);text-align:center;margin-top:.4rem}
+@media (max-width:700px){li,li:nth-child(even){width:100%}.tracks{display:none}ol{grid-auto-rows:auto}}
+.pano{display:block;width:100%}
+.about{position:relative;text-align:center;padding-top:3rem}
+.about .text{position:relative;z-index:1;max-width:36rem;margin:auto;padding:0 1.25rem;font-size:1.2rem}
+.about p{margin-top:1rem}
+.about img{display:block;width:100%;margin-top:1rem}
+footer{padding:3rem 1.25rem 5rem;text-align:center}
+.finish{position:relative;max-width:30rem;margin:auto;padding:3rem 2rem 4rem}
+.finish::before,.finish::after{content:"";position:absolute;top:0;bottom:0;left:0;width:10px;border-radius:5px 5px 2px 2px;background:linear-gradient(var(--blue) calc(100% - 1.25rem),var(--ink) 0)}
+.finish::after{left:auto;right:0}
+.finish a{display:inline-block;margin-top:2.5rem;padding:.8rem 1.8rem;background:var(--ink);color:#fff;text-decoration:none;font:600 1.4rem 'Barlow Condensed',sans-serif}
+</style></head>
+<body>
+<header class="hero">
+<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<img src="assets/image-1.jpg" alt="Aerial view of a ski mountain with trails running from summit to base lodge">
+<p>MIT student, building things with code and math</p>
+<h1>Sawyer Rooney</h1>
+<img class="front" src="assets/image-2.webp" alt="">
+</header>
+<main>
+<section class="course" id="projects"><h2>On the course</h2>
+<svg class="tracks" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0C50 25 43 25 43 50S57 120 57 150 43 220 43 250 57 320 57 350 43 420 43 450 57 520 57 550 50 590 50 600"/><path d="M50 0C50 25 43 25 43 50S57 120 57 150 43 220 43 250 57 320 57 350 43 420 43 450 57 520 57 550 50 590 50 600" transform="translate(1.2 0)"/></svg>
+<ol>
+<li><a class="gate" href="https://github.com/sawyerrooney/Projects/tree/HEAD/MNIST%20Neural%20Network" target="_blank" rel="noopener"><h3>MNIST neural network</h3></a><p>A handwritten digit classifier with the math written out in NumPy: He initialization, ReLU and softmax layers, backpropagation and mini-batch training.</p><small>Python, NumPy, 784–128–64–10 network</small></li>
+<li><a class="gate" href="https://github.com/sawyerrooney/Projects/tree/HEAD/Connect-4%20AI" target="_blank" rel="noopener"><h3>Connect-4 AI</h3></a><p>A playable game with an opponent that searches 14 moves deep using minimax, with alpha-beta pruning and move ordering to skip dead ends.</p><small>Python, Pygame, game-tree search</small></li>
+<li><a class="gate" href="https://github.com/sawyerrooney/Projects/tree/HEAD/Djikstra%27s%20Algorithm" target="_blank" rel="noopener"><h3>Pathfinding visualizer</h3></a><p>Breadth-first search, Dijkstra and A* compared side by side on real graph data, including maps of Romania and the Kennebec area.</p><small>Python, Jupyter, graph algorithms</small></li>
+<li><a class="gate" href="https://github.com/sawyerrooney/Projects/tree/HEAD/RFC%20for%20Hazardous%20Asteroids" target="_blank" rel="noopener"><h3>Hazardous asteroid classifier</h3></a><p>Pulls near-Earth object data from NASA’s API and trains a random forest, weighted to catch more of the hazardous ones.</p><small>Python, pandas, scikit-learn</small></li>
+<li><a class="gate" href="https://github.com/sawyerrooney/Projects/tree/HEAD/SVD%20Image%20Compression" target="_blank" rel="noopener"><h3>SVD image compression</h3></a><p>Shrinks a photo’s information by keeping only the 40 largest singular values of each color channel.</p><small>Python, OpenCV, linear algebra</small></li>
+<li><a class="gate" href="https://github.com/sawyerrooney/Projects/tree/HEAD/QR%20Factorization%20Polynomial%20Solver" target="_blank" rel="noopener"><h3>QR polynomial solver</h3></a><p>Finds a polynomial’s roots by building its companion matrix and solving for the eigenvalues with QR iteration.</p><small>Python, NumPy, numerical methods</small></li>
+</ol></section>
+<img class="pano" src="assets/image-3.jpg" alt="Wide aerial view of a ski resort spread across a long ridge">
+<section class="about" id="about"><div class="text"><h2>About me</h2>
+<p>I’m an engineering student at MIT. I like taking an algorithm apart and building it myself to see how it works.</p></div>
+<img src="assets/image-4.jpg" alt="Snow-covered evergreens overlooking ski trails and distant hills"></section>
+</main>
+<footer id="contact"><div class="finish"><h2>Finish</h2><a href="https://github.com/sawyerrooney" target="_blank" rel="noopener">See my code on GitHub</a></div></footer>
+</body></html>
