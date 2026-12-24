@@ -241,6 +241,12 @@ li:nth-child(even) {
     transform: skewX(-7deg);
 }
 
+/* Red gates tip the opposite way */
+li:nth-child(even) .gate:hover,
+li:nth-child(even) .gate:focus-visible {
+    transform: skewX(7deg);
+}
+
 /* Space the gates evenly down the hill */
 @media (min-width: 701px) {
     li {
