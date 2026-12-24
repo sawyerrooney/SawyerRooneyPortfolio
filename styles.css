@@ -13,10 +13,6 @@
     --blue: #0047bb;
 
     color-scheme: light;
-
-    /* Gate hardware, shared by the GS and finish poles */
-    --pole-shine: linear-gradient(90deg, rgb(0 0 0 / 35%), rgb(255 255 255 / 45%) 35%, transparent 60%, rgb(0 0 0 / 30%));
-    --pole-hinge: linear-gradient(transparent calc(100% - 14px), #111 0 calc(100% - 10px), #555 0 calc(100% - 8px), #111 0);
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -155,9 +151,23 @@ h2 {
     padding: 0 1.25rem 3rem;
 }
 
+.tracks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: #b9c1cc;
+    stroke-width: 7;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
 ol {
     position: relative;
-    margin-top: 3rem;
+    max-width: min(46rem, 100% - 11rem);
+    margin: 6rem auto 0;
     list-style: none;
 }
 
@@ -165,7 +175,7 @@ li {
     --c: var(--blue);
 
     position: relative;
-    width: 42%;
+    width: 48%;
     padding: 1.5rem 0;
 }
 
@@ -207,17 +217,15 @@ li:nth-child(even) {
 .finish::after {
     position: absolute;
     width: 9px;
-    border-radius: 5px 5px 2px 2px;
-    background: var(--pole-hinge), var(--pole-shine), var(--c);
+    border-radius: 5px;
+    background: var(--c);
     content: "";
 }
 
-/* Shadow where each pole meets the snow */
 .gate::before,
 .gate::after {
     top: -12px;
     bottom: -3rem;
-    box-shadow: 0 5px 5px -3px rgb(0 0 0 / 35%);
 }
 
 .gate::before {
@@ -233,10 +241,10 @@ li:nth-child(even) {
     transform: skewX(-7deg);
 }
 
-/* Neighbouring gates overlap vertically, as on a real course */
+/* Space the gates evenly down the hill */
 @media (min-width: 701px) {
-    li + li {
-        margin-top: -6rem;
+    li {
+        min-height: 29rem;
     }
 }
 
@@ -244,7 +252,7 @@ li:nth-child(even) {
 .shots {
     display: grid;
     gap: 0.5rem;
-    margin: -1.6rem 0 1rem;
+    margin: 1.25rem 0 1rem;
     padding: 0 0.6rem;
     text-align: center;
 }
@@ -254,17 +262,6 @@ li:nth-child(even) {
     width: 100%;
     height: auto;
     border-radius: 4px;
-}
-
-.shots span,
-figcaption {
-    display: block;
-    font-size: 0.85rem;
-}
-
-figcaption {
-    grid-column: 1 / -1;
-    color: var(--mute);
 }
 
 .digits {
@@ -360,7 +357,6 @@ footer {
     top: -12px;
     bottom: 0;
     left: 0;
-    box-shadow: 0 5px 5px -3px rgb(0 0 0 / 35%);
 }
 
 .finish::after {
@@ -460,7 +456,8 @@ button:disabled {
     }
 
     ol {
-        margin-top: 1.5rem;
+        max-width: none;
+        margin-top: 4.5rem;
     }
 
     li,
@@ -468,7 +465,7 @@ button:disabled {
         width: 100%;
         max-width: 28rem;
         margin-inline: auto;
-        padding: 1.25rem 0;
+        padding: 1.25rem 2.25rem;
     }
 
     .gate {
@@ -480,10 +477,6 @@ button:disabled {
     .gate::before,
     .gate::after {
         bottom: -1rem;
-    }
-
-    .shots {
-        margin-top: 0;
     }
 
     .pano {
