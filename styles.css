@@ -881,3 +881,16 @@ header nav {
         font-size: 1.2rem;
     }
 }
+
+/* Contact section sits above the closing panorama */
+body > footer {
+    padding-bottom: 2rem;
+}
+
+.page {
+    padding-bottom: 4rem;
+}
+
+.one.matrices {
+    max-width: 32rem;
+}
