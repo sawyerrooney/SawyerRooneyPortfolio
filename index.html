@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -30,21 +31,22 @@
 
         <div class="hero">
 
-        <img
-            class="back"
-            src="assets/image-1.jpg"
-            width="2000" height="1544"
-            alt="Aerial view of a ski mountain with trails running from summit to base lodge"
-        >
+            <img
+                class="back"
+                src="assets/image-1.jpg"
+                width="2000" height="1544"
+                alt="Aerial view of a ski mountain with trails running from summit to base lodge"
+            >
 
-        <p class="hero-subtitle">
-            <span class="keyword">if</span>(bored) {
-            this.<span class="method">makeSomethingStupid</span>();
-            }
-        </p>
-        <h1>Sawyer Rooney</h1>
+            <p class="hero-subtitle">
+                <span class="keyword">if</span>(bored) {
+                this.<span class="method">makeSomethingStupid</span>();
+                }
+            </p>
 
-        <img class="front" src="assets/image-2.webp" alt="" width="2000" height="1544">
+            <h1>Sawyer Rooney</h1>
+
+            <img class="front" src="assets/image-2.webp" alt="" width="2000" height="1544">
         </div>
     </header>
 
@@ -73,10 +75,7 @@
                 </li>
 
                 <li>
-                    <a
-                        class="gate"
-                        href="projects/mnist.html"
-                    >
+                    <a class="gate" href="projects/mnist.html">
                         <h3>MNIST neural network</h3>
                     </a>
                     <figure class="shots digits">
@@ -95,10 +94,7 @@
                 </li>
 
                 <li>
-                    <a
-                        class="gate"
-                        href="projects/connect-4.html"
-                    >
+                    <a class="gate" href="projects/connect-4.html">
                         <h3>Connect-4 AI</h3>
                     </a>
                     <figure class="shots single">
@@ -112,10 +108,7 @@
                 </li>
 
                 <li>
-                    <a
-                        class="gate"
-                        href="projects/pathfinding.html"
-                    >
+                    <a class="gate" href="projects/pathfinding.html">
                         <h3>Pathfinding visualizer</h3>
                     </a>
                     <figure class="shots trio">
@@ -131,10 +124,7 @@
                 </li>
 
                 <li>
-                    <a
-                        class="gate"
-                        href="projects/asteroids.html"
-                    >
+                    <a class="gate" href="projects/asteroids.html">
                         <h3>Hazardous asteroid classifier</h3>
                     </a>
                     <figure class="shots single wide">
@@ -148,10 +138,7 @@
                 </li>
 
                 <li>
-                    <a
-                        class="gate"
-                        href="projects/svd.html"
-                    >
+                    <a class="gate" href="projects/svd.html">
                         <h3>SVD image compression</h3>
                     </a>
                     <figure class="shots pair">
@@ -166,10 +153,7 @@
                 </li>
 
                 <li>
-                    <a
-                        class="gate"
-                        href="projects/qr.html"
-                    >
+                    <a class="gate" href="projects/qr.html">
                         <h3>QR polynomial solver</h3>
                     </a>
                     <figure class="shots single wide">
@@ -183,8 +167,6 @@
                 </li>
             </ol>
         </section>
-
-
     </main>
 
     <footer id="contact">
@@ -192,31 +174,61 @@
             <h2>Finish</h2>
             <p>Send me a note and it goes straight to my inbox.</p>
 
-            <form id="contact-form" action="https://formsubmit.co/sawyer_r@mit.edu" method="POST">
+            <form
+                id="contact-form"
+                action="https://formsubmit.co/ajax/sawyer_r@mit.edu"
+                method="POST"
+            >
                 <label for="name">Name</label>
-                <input id="name" name="name" autocomplete="name" required>
+                <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                >
 
                 <label for="email">Your email</label>
-                <input id="email" name="email" type="email" autocomplete="email" required>
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                >
 
                 <label for="message">Message</label>
-                <textarea id="message" name="message" rows="5" required></textarea>
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    required
+                ></textarea>
 
-                <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <input type="hidden" name="_subject" value="Message from your portfolio">
+                <input type="hidden" name="_subject" value="New message from Sawyer's portfolio">
+
+                <input
+                    class="trap"
+                    type="text"
+                    name="_honey"
+                    tabindex="-1"
+                    autocomplete="off"
+                    aria-hidden="true"
+                >
 
                 <button type="submit">Send message</button>
-                <p id="form-status" role="status"></p>
+                <p id="form-status" role="status" aria-live="polite"></p>
             </form>
         </div>
     </footer>
 
-        <img
-            class="pano"
-            width="1920" height="712" loading="lazy"
-            src="assets/image-3.jpg"
-            alt="Wide aerial view of a ski resort spread across a long ridge"
-        >
+    <img
+        class="pano"
+        width="1920" height="712" loading="lazy"
+        src="assets/image-3.jpg"
+        alt="Wide aerial view of a ski resort spread across a long ridge"
+    >
+
     <script src="course.js"></script>
     <script src="contact.js"></script>
 </body>
