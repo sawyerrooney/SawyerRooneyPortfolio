@@ -174,11 +174,26 @@
             <h2>Finish</h2>
             <p>Send me a note and it goes straight to my inbox.</p>
 
-            <form
-                id="contact-form"
-                action="https://formsubmit.co/ajax/sawyer_r@mit.edu"
-                method="POST"
-            >
+            <form id="contact-form">
+
+                <input
+                    type="hidden"
+                    name="access_key"
+                    value="YOUR_WEB3FORMS_ACCESS_KEY"
+                >
+
+                <input
+                    type="hidden"
+                    name="subject"
+                    value="New message from Sawyer's portfolio"
+                >
+
+                <input
+                    type="hidden"
+                    name="from_name"
+                    value="Sawyer Rooney's Portfolio"
+                >
+
                 <label for="name">Name</label>
                 <input
                     id="name"
@@ -205,18 +220,15 @@
                     required
                 ></textarea>
 
-                <input type="hidden" name="_subject" value="New message from Sawyer's portfolio">
-
                 <input
-                    class="trap"
-                    type="text"
-                    name="_honey"
-                    tabindex="-1"
-                    autocomplete="off"
-                    aria-hidden="true"
+                    type="checkbox"
+                    name="botcheck"
+                    class="hidden"
+                    style="display: none;"
                 >
 
                 <button type="submit">Send message</button>
+
                 <p id="form-status" role="status" aria-live="polite"></p>
             </form>
         </div>
