@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=4">
+    <link rel="stylesheet" href="../styles.css?v=11">
 </head>
 <body>
     <header>
@@ -30,10 +30,18 @@
         <div class="banner blue"><h1>MIT Rocket Team</h1></div>
         <article class="prose">
             <p class="lead">Cold-gas reaction control system (RCS) work, from September 2026 to the present: nozzle design, feed system analysis and additive manufacturing.</p>
+            <div class="gallery one wide"><figure><img src="../assets/projects/rcs-nozzle.svg" alt="Cross-section of the bell nozzle wall: entrant arc, throat exit arc and parabolic bell" width="800" height="500"><figcaption>90% bell contour from the sizing code, in throat radii</figcaption></figure></div>
+            <h2>Sizing chain</h2>
+            <p>I wrote a Python tool that takes a turning requirement and works through to a nozzle shape:</p>
+            <ul>
+                <li>Required thrust per thruster follows from the moment of inertia, angular acceleration, moment arm and number of thrusters firing.</li>
+                <li>Flow through the nitrogen feed line is modeled as compressible flow with friction (Fanno flow), using a Darcy friction factor, to find the pressure left at the nozzle.</li>
+                <li>That pressure sets the exit Mach number and area ratio, and the choked-flow condition sets the throat size, with corrections for thrust losses and discharge coefficient.</li>
+            </ul>
             <h2>Nozzle design</h2>
-            <p>I designed the CAD geometry of an RCS nozzle in SolidWorks using Rao’s thrust-optimized parabolic method, targeting an 80%-length bell nozzle.</p>
-            <h2>Feed system analysis</h2>
-            <p>I developed a Python simulation using the Darcy-Weisbach equations to analyze feedline pressure drops and evaluate the stagnation pressure available at the nozzle throat.</p>
+            <p>I designed the CAD geometry of an RCS nozzle in SolidWorks using Rao’s thrust-optimized parabolic method, targeting a 90%-length bell nozzle. The code builds the wall from two circular arcs and a parabola, and exports the coordinates as a curve for SolidWorks. Its contour routine is adapted from <a href="https://github.com/ravi4ram/Bell-Nozzle">ravi4ram’s Bell-Nozzle</a>.</p>
+            <h2>Analysis tool</h2>
+            <p>A desktop interface plots mass flow rate, pressure drop, temperature drop and area ratio against inlet pressure, so changes to the feed line or requirements can be compared quickly.</p>
             <h2>Testing</h2>
             <p>I designed test rigs to characterize SLA-printed photopolymer resin components and to experimentally evaluate predicted nozzle performance.</p>
         </article>
