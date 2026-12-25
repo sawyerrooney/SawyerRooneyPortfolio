@@ -83,7 +83,7 @@
     new ResizeObserver(draw).observe(course);
 })();
 
-// A light spray of snow behind the mouse in the Projects section, switched off over the gates.
+// A light spray of snow behind the mouse in the Projects section, passing underneath the gates.
 (() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -94,6 +94,8 @@
     canvas.setAttribute("aria-hidden", "true");
     canvas.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5";
     document.body.append(canvas);
+    // Lift the gates above the spray
+    gates.forEach((gate) => (gate.style.zIndex = 6));
 
     let flakes = [];
     let last = null;
@@ -112,12 +114,6 @@
         previous = time;
         ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
 
-        // Each gate's area on screen, including its poles
-        const blocked = gates.map((gate) => {
-            const r = gate.getBoundingClientRect();
-            return { left: r.left - 14, right: r.right + 14, top: r.top - 16, bottom: r.bottom + 52 };
-        });
-
         flakes = flakes.filter((f) => (f.life -= dt / 0.45) > 0);
         flakes.forEach((f) => {
             f.x += f.vx * dt;
@@ -127,7 +123,6 @@
             // Flakes are stored in page coordinates so they stay put while scrolling
             const x = f.x - window.scrollX;
             const y = f.y - window.scrollY;
-            if (blocked.some((b) => x > b.left && x < b.right && y > b.top && y < b.bottom)) return;
             ctx.fillStyle = `rgba(150, 185, 230, ${f.life * 0.7})`;
             ctx.beginPath();
             ctx.arc(x, y, f.r, 0, Math.PI * 2);
@@ -137,8 +132,11 @@
         frameId = flakes.length ? requestAnimationFrame(draw) : 0;
     }
 
-    course.addEventListener("pointermove", (event) => {
-        if (event.pointerType !== "mouse" || event.target.closest(".gate")) {
+    // Listen on the whole page so the spray reaches the screen edges, beyond the centered column
+    document.addEventListener("pointermove", (event) => {
+        const section = course.getBoundingClientRect();
+        const outside = event.clientY < section.top || event.clientY > section.bottom;
+        if (event.pointerType !== "mouse" || outside) {
             last = null;
             return;
         }
@@ -171,7 +169,7 @@
         last = point;
     });
 
-    course.addEventListener("pointerleave", () => (last = null));
+    document.documentElement.addEventListener("pointerleave", () => (last = null));
     window.addEventListener("resize", size);
     size();
 })();
