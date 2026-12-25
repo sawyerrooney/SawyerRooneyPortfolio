@@ -1058,48 +1058,8 @@ body > footer {
     -webkit-box-decoration-break: clone;
 }
 
-/* "Open project" cue on the gates
-   -------------------------------------------------------------------------- */
-
-/* The label's space is always reserved, so nothing on the page moves */
-.peek {
-    display: block;
-    margin-top: 0.4rem;
-    font-weight: 500;
-    opacity: 0;
-    transition: opacity 0.25s;
-}
-
-.gate:has(.peek) h3 {
-    transform: translateY(1rem);
-    transition: transform 0.25s;
-}
-
-.gate:hover h3,
-.gate:focus-visible h3 {
-    transform: none;
-}
-
-.gate:hover .peek,
-.gate:focus-visible .peek {
-    opacity: 1;
-}
-
-/* Touch screens have no hover, so the label stays visible */
-@media (hover: none) {
-    .gate h3 {
-        transform: none;
-    }
-
-    .peek {
-        opacity: 1;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .gate,
-    .gate h3,
-    .peek {
+    .gate {
         transition: none;
     }
 }
