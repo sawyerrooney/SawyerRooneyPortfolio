@@ -1047,3 +1047,13 @@ body > footer {
         margin: auto;
     }
 }
+
+/* Key courses on the Education page */
+.prose a.key {
+    padding: 0 0.2em;
+    border-radius: 3px;
+    background: rgb(0 71 187 / 11%);
+    font-weight: 500;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
