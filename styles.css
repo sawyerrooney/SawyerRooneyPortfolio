@@ -1058,37 +1058,70 @@ body > footer {
     -webkit-box-decoration-break: clone;
 }
 
-/* Hint beside the first gate */
-.gate-hint {
-    position: absolute;
-    top: 4.4rem;
-    left: 100%;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    width: 14rem;
-    margin-left: 3.5rem;
-    color: var(--blue);
-    font: 400 1.15rem / 1.35 Barlow, system-ui, sans-serif;
+/* "Open project" cue on the gates
+   -------------------------------------------------------------------------- */
+
+/* The label's space is always reserved, so nothing on the page moves */
+.peek {
+    display: block;
+    margin-top: 0.4rem;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.25s;
 }
 
-.gate-hint::before {
-    content: "\2190";
-    font: 400 2rem / 1 Barlow, system-ui, sans-serif;
+.gate h3 {
+    transform: translateY(1rem);
+    transition: transform 0.25s;
 }
 
-/* No room beside the gate on phones, so the hint sits above it */
-@media (max-width: 700px) {
-    .gate-hint {
-        position: static;
-        flex-direction: column-reverse;
-        gap: 0;
-        width: auto;
-        margin: 0 0 2.25rem;
-        text-align: center;
+.gate:hover h3,
+.gate:focus-visible h3 {
+    transform: none;
+}
+
+.gate:hover .peek,
+.gate:focus-visible .peek {
+    opacity: 1;
+}
+
+/* Touch screens have no hover, so the label stays visible */
+@media (hover: none) {
+    .gate h3 {
+        transform: none;
     }
 
-    .gate-hint::before {
-        content: "\2193";
+    .peek {
+        opacity: 1;
+    }
+}
+
+.gate.nudge {
+    animation: nudge 1.1s ease-in-out 2;
+}
+
+li:nth-child(even) .gate.nudge {
+    animation-name: nudge-red;
+}
+
+@keyframes nudge {
+    35% { transform: skewX(-7deg); }
+    70% { transform: skewX(3deg); }
+}
+
+@keyframes nudge-red {
+    35% { transform: skewX(7deg); }
+    70% { transform: skewX(-3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gate.nudge {
+        animation: none;
+    }
+
+    .gate,
+    .gate h3,
+    .peek {
+        transition: none;
     }
 }

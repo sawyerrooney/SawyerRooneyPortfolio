@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Breadth-first search, Dijkstra and A* compared on the same start and target in a road graph of the Kennebec area.">
-    <title>Pathfinding visualizer | Sawyer Rooney</title>
+    <title>Pathfinding algorithms | Sawyer Rooney</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap" rel="stylesheet">
@@ -27,14 +27,14 @@
     <img class="page-head" src="../assets/image-3.jpg" alt="" width="1920" height="712">
 
     <main class="page">
-        <div class="banner red"><h1>Pathfinding visualizer</h1></div>
+        <div class="banner red"><h1>Pathfinding algorithms</h1></div>
         <article class="prose">
-            <p class="lead">Breadth-first search, Dijkstra and A* compared on the same start and target in a road graph of the Kennebec area.</p>
+            <p class="lead">Breadth-first search, Dijkstra and A* compared on the same start and target in a road graph of the Kennebec Maine area.</p>
             <div class="gallery three"><figure><img src="../assets/projects/path-bfs.webp" alt="Road map showing the nodes explored by BFS" width="240" height="295"><figcaption>BFS</figcaption></figure><figure><img src="../assets/projects/path-dijkstra.webp" alt="Road map showing the nodes explored by Dijkstra" width="240" height="295"><figcaption>Dijkstra</figcaption></figure><figure><img src="../assets/projects/path-astar.webp" alt="Road map showing the nodes explored by A*" width="240" height="295"><figcaption>A*</figcaption></figure></div>
             <h2>Results</h2>
             <p>The graph has 103,959 vertices.</p>
             <div class="scroll"><table><thead><tr><th scope="col">Algorithm</th><th scope="col">Nodes popped</th><th scope="col">Edges in path</th><th scope="col">Path weight</th></tr></thead><tbody><tr><th scope="row">BFS</th><td>16,109</td><td>136</td><td>0.084463</td></tr><tr><th scope="row">Dijkstra</th><td>23,416</td><td>223</td><td>0.078767</td></tr><tr><th scope="row">A*</th><td>10,328</td><td>223</td><td>0.078767</td></tr></tbody></table></div>
-            <p>BFS finds the path with the fewest edges, but that path is longer by weight. Dijkstra and A* find the same shorter path, and A* pops less than half as many nodes because a straight-line distance estimate steers it toward the target.</p>
+            <p>BFS Algorithm finds the path with the fewest edges, but that path is longer by weight. Dijkstra and A* find the same shorter path, and A* pops less than half as many nodes, this is representative of the fact that A* is a heuristic algorithm that considers euclidean distance.</p>
             <p>The search code is adapted from an assignment in CIS 454 (AI and Advanced Python) at the University of Maine at Augusta, originally given by Rocko Graziano.</p>
             <h2>Run it</h2>
             <pre><code>git clone https://github.com/sawyerrooney/Projects

@@ -29,30 +29,29 @@
     <main class="page">
         <div class="banner blue"><h1>Hazardous asteroid classifier</h1></div>
         <article class="prose">
-            <p class="lead">A random forest that predicts whether NASA classifies a near-Earth object as potentially hazardous.</p>
+            <p class="lead">A random forest (RF) classification model that predicts whether NASA classifies a near-Earth object as potentially hazardous.</p>
             
                         <h2>How it works</h2>
             <ul>
-                <li>The notebook pulls about 10,000 objects from NASA’s NeoWs API and loads them into a pandas table.</li>
-                <li>It trains on five features: absolute magnitude, minimum and maximum estimated diameter, relative velocity and miss distance.</li>
-                <li>The forest has 150 trees with a maximum depth of 16, and is tested on a 20% validation split.</li>
-                <li>Hazardous objects are weighted 50 to 1, trading some overall accuracy to miss fewer of them.</li>
+                <li>The notebook pulls about 10,000 objects from NASA’s NeoWs API and loads their data into a pandas table.</li>
+                <li>It trains on five features of each given asteroid provided by the dataset: absolute magnitude, minimum and maximum estimated diameter, relative velocity and miss distance.</li>
+                <li>As written, the RF has 150 trees with a maximum depth of 16, and is tested on a 20% validation split.</li>
+                <li>Hazardous objects are weighted 50 to 1, trading some overall accuracy to avoid false negatives. This is done because marking a neutral asteroid as hazardous isn’t so bad, but marking an asteroid as neutral when it is hazardous could be troublesome.</li>
             </ul>
             <h2>Results</h2>
             <div class="gallery one matrices"><img src="../assets/projects/matrix-percent.webp" alt="Confusion matrix in percent: 91.7% of non-hazardous and 83.3% of hazardous asteroids classified correctly" width="848" height="542"><img src="../assets/projects/matrix-count.webp" alt="Confusion matrix in counts: 1766 and 159 for non-hazardous, 12 and 60 for hazardous" width="848" height="558"></div>
-            <p>On 1,997 validation asteroids, the model caught 60 of the 72 hazardous ones (83.3%), with 159 false alarms. Overall accuracy was 91.4%.</p>
-            <p>The predictions reflect patterns in NASA’s data and are not an independent assessment of impact risk.</p>
+            <p>On 1,997 validation asteroids, the model correctly identified 60 of the 72 hazardous ones (83.3%), with 159 false alarms. Overall accuracy was 91.4%.</p>
             <h2>Run it</h2>
             <pre><code>git clone https://github.com/sawyerrooney/Projects
 cd Projects
 pip install -r requirements.txt
 cd "RFC for Hazardous Asteroids"
 jupyter notebook NASA_Asteroid_Hazard_Classifier.ipynb</code></pre>
-            <p>You need a free key from <a href="https://api.nasa.gov">api.nasa.gov</a>, set as <code>NASA_API_KEY</code>.</p>
+            <p>You need to grab a free key from <a href="https://api.nasa.gov">api.nasa.gov</a>, set as <code>NASA_API_KEY</code>.</p>
             <p><a class="button" href="https://github.com/sawyerrooney/Projects/tree/HEAD/RFC%20for%20Hazardous%20Asteroids" target="_blank" rel="noopener">View the code on GitHub</a></p>
         </article>
         <nav class="pager" aria-label="More projects">
-            <a href="pathfinding.html">Previous: Pathfinding visualizer</a>
+            <a href="pathfinding.html">Previous: Pathfinding algorithms</a>
             <a href="svd.html">Next: SVD image compression</a>
         </nav>
     </main>

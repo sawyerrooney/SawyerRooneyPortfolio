@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="description" content="A playable Connect Four game with a computer opponent that looks 14 moves ahead.">
+    <meta name="description" content="A playable Connect-4 game with a computer opponent with adjustable depth.">
     <title>Connect-4 AI | Sawyer Rooney</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,14 +29,13 @@
     <main class="page">
         <div class="banner blue"><h1>Connect-4 AI</h1></div>
         <article class="prose">
-            <p class="lead">A playable Connect Four game with a computer opponent that looks 14 moves ahead.</p>
-            <div class="gallery one"><figure><img src="../assets/projects/connect4.webp" alt="Connect Four board partway through a game" width="600" height="600"></figure></div>
+            <p class="lead">A playable Connect-4 game with a computer opponent with adjustable depth.</p>
+            <div class="gallery one"><figure><img src="../assets/projects/connect4.webp" alt="Connect-4 board partway through a game" width="600" height="600"></figure></div>
             <h2>How it works</h2>
             <ul>
-                <li>Minimax assumes both players pick their best move and searches the game tree for the strongest reply.</li>
-                <li>Alpha-beta pruning skips branches that cannot change the result.</li>
-                <li>Columns nearest the center are searched first, which lets pruning cut off more of the tree.</li>
-                <li>At the depth limit, a scoring function slides a four-cell window across the board and rewards open lines and center control.</li>
+                <li>Standard implementation of the minimax algorithm applied to Connect-4.</li>
+                <li>Columns nearest the center are searched first, which lets pruning cut off more of the tree. This move ordering significantly reduces runtime at higher search depths.</li>
+                <li>At the depth limit, an evaluation function slides a four-cell window across the board and rewards open lines and center control. The design of this evaluation function determines the relative strength of the AI at any given depth.</li>
             </ul>
             <h2>Run it</h2>
             <pre><code>git clone https://github.com/sawyerrooney/Projects
@@ -44,12 +43,11 @@ cd Projects
 pip install -r requirements.txt
 cd "Connect-4 AI"
 python Connect4.py</code></pre>
-            <p>Click a column to drop a piece.</p>
             <p><a class="button" href="https://github.com/sawyerrooney/Projects/tree/HEAD/Connect-4%20AI" target="_blank" rel="noopener">View the code on GitHub</a></p>
         </article>
         <nav class="pager" aria-label="More projects">
             <a href="mnist.html">Previous: MNIST neural network</a>
-            <a href="pathfinding.html">Next: Pathfinding visualizer</a>
+            <a href="pathfinding.html">Next: Pathfinding algorithms</a>
         </nav>
     </main>
 </body>

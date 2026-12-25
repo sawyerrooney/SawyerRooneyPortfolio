@@ -29,15 +29,15 @@
     <main class="page">
         <div class="banner red"><h1>SVD image compression</h1></div>
         <article class="prose">
-            <p class="lead">Rebuilding a photo from only the 40 largest singular values of each color channel.</p>
+            <p class="lead">Compresses a  photo using only the 40 largest singular values of each color channel.</p>
             <div class="gallery two"><figure><img src="../assets/projects/svd-original.webp" alt="Original photo of a cat" width="600" height="600"><figcaption>Original</figcaption></figure><figure><img src="../assets/projects/svd-compressed.webp" alt="The same photo rebuilt from 40 singular values" width="600" height="600"><figcaption>40 singular values</figcaption></figure></div>
             <h2>How it works</h2>
             <ul>
-                <li>The image is split into blue, green and red channels, each treated as a matrix.</li>
-                <li>Singular value decomposition factors each matrix, and only the 40 largest singular values and their vectors are kept.</li>
+                <li>The image is split into blue, green and red color channels, each treated as a matrix of value intensities.</li>
+                <li>The singular value decomposition (SVD) factorization is applied to each matrix, and only the 40 largest singular values and their vectors are kept.</li>
                 <li>The channels are rebuilt and merged back into one image.</li>
             </ul>
-            <p>For the 1795×2397 test photo, the truncated factors hold about 3.9% as many numbers as the original pixels. The saved JPEG does not shrink by the same amount, because JPEG applies its own compression.</p>
+            <p>For the 1795×2397 test photo, the truncated factors hold about 3.9% as many numbers as the original pixels. The saved JPEG does not shrink by the same amount, because JPEG applies its own compression (which is much better). However, the JPEG does shrink by a noticeable margin.</p>
             <h2>Run it</h2>
             <pre><code>git clone https://github.com/sawyerrooney/Projects
 cd Projects

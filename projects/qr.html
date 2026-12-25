@@ -29,15 +29,15 @@
     <main class="page">
         <div class="banner blue"><h1>QR polynomial solver</h1></div>
         <article class="prose">
-            <p class="lead">Finding the roots of a polynomial by turning it into an eigenvalue problem.</p>
+            <p class="lead">Constructs a matrix with eigenvalues equal to the roots of a polynomial, and applies the QR algorithm to extract said eigenvalues.</p>
             <div class="gallery one wide"><figure><img src="../assets/projects/qr.webp" alt="Plot of a degree 7 polynomial with its roots marked at 1 through 7" width="720" height="432"></figure></div>
             <h2>How it works</h2>
             <ul>
-                <li>The coefficients form a companion matrix whose eigenvalues are the polynomial’s roots.</li>
-                <li>The matrix is factored into Q and R, multiplied back as RQ, and the step is repeated 1,000 times.</li>
-                <li>The diagonal converges to the eigenvalues. For the degree-7 test polynomial, it returns the roots 1 through 7.</li>
+                <li>The coefficients of the polynomial are used to form a companion matrix whose eigenvalues are the polynomial’s roots.</li>
+                <li>The matrix is factored into matrices Q (orthogonal matrix) and R (upper triangular), multiplied back as RQ, and the step is repeated 1,000 times. This is a very mathematically fascinating algorithm. I think the best way to understand this algorithm is to consider the single case of power iteration to extract the largest eigenvalue, which underlies Google’s PageRank.</li>
+                <li>The diagonal converges to the eigenvalues of the companion matrix. For the degree-7 test polynomial, it returns the roots 1 through 7.</li>
             </ul>
-            <p>This unshifted version reads roots off the diagonal, so it is not suited to polynomials with complex roots.</p>
+            <p>This unshifted version reads roots off the diagonal, so it can’t find complex roots, though shifted QR methods can. NumPy’s roots function also uses companion matrix eigenvalues. However, this is by far the most approachable method for independent implementation.</p>
             <h2>Run it</h2>
             <pre><code>git clone https://github.com/sawyerrooney/Projects
 cd Projects
@@ -49,7 +49,7 @@ python QRFactorization.py</code></pre>
         </article>
         <nav class="pager" aria-label="More projects">
             <a href="svd.html">Previous: SVD image compression</a>
-            <a href="rocket-team.html">Next: MIT Rocket Team</a>
+            <a href="rocket-team.html">Next: MIT Rocket Team RCS</a>
         </nav>
     </main>
 </body>

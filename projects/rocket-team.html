@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Cold-gas reaction control system work on the MIT Rocket Team.">
-    <title>MIT Rocket Team | Sawyer Rooney</title>
+    <title>MIT Rocket Team RCS | Sawyer Rooney</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap" rel="stylesheet">
@@ -27,23 +27,23 @@
     <img class="page-head" src="../assets/image-3.jpg" alt="" width="1920" height="712">
 
     <main class="page">
-        <div class="banner blue"><h1>MIT Rocket Team</h1></div>
+        <div class="banner blue"><h1>MIT Rocket Team RCS</h1></div>
         <article class="prose">
-            <p class="lead">Cold-gas reaction control system (RCS) work, from September 2026 to the present: nozzle design, feed system analysis and additive manufacturing.</p>
-            <div class="gallery one wide"><figure><img src="../assets/projects/rcs-nozzle.svg" alt="Cross-section of the bell nozzle wall: entrant arc, throat exit arc and parabolic bell" width="800" height="500"><figcaption>90% bell contour from the sizing code, in throat radii</figcaption></figure></div>
-            <h2>Sizing chain</h2>
-            <p>I wrote a Python tool that takes a turning requirement and works through to a nozzle shape:</p>
+            <p class="lead">Cold-gas reaction control system (RCS) work, from September 2026 to the present: RCS nozzle design, pressure feed system analysis, CAD, and SLA printing.</p>
+            <div class="gallery one wide"><figure><img src="../assets/projects/rcs-nozzle.svg" alt="Cross-section of the bell nozzle wall: entrant arc, throat exit arc and parabolic bell" width="800" height="500"><figcaption>90% bell contour from the sizing code</figcaption></figure></div>
+            <h2>Sizing</h2>
+            <p>A python script tunes the nozzle geometry based on the necessary control requirements of the MIT Rocket Team’s Liquid Propulsion and Controls (LPC) subteam’s project Asteria:</p>
             <ul>
-                <li>Required thrust per thruster follows from the moment of inertia, angular acceleration, moment arm and number of thrusters firing.</li>
-                <li>Flow through the nitrogen feed line is modeled as compressible flow with friction (Fanno flow), using a Darcy friction factor, to find the pressure left at the nozzle.</li>
-                <li>That pressure sets the exit Mach number and area ratio, and the choked-flow condition sets the throat size, with corrections for thrust losses and discharge coefficient.</li>
+                <li>Required thrust per thruster is immediately derived from the moment of inertia, angular acceleration, moment arm and number of thrusters firing, which are given by our structures division.</li>
+                <li>Pressure flow through the nitrogen feed line is modeled as compressible flow with friction (Fanno flow), using a Darcy friction factor, to find the stagnation pressure available at the nozzle throat.</li>
+                <li>This pressure sets the exit Mach number and area ratio, and the choked-flow condition determines the throat size, with small adjustments for thrust losses and discharge coefficient.</li>
             </ul>
             <h2>Nozzle design</h2>
-            <p>I designed the CAD geometry of an RCS nozzle in SolidWorks using Rao’s thrust-optimized parabolic method, targeting a 90%-length bell nozzle. The code builds the wall from two circular arcs and a parabola, and exports the coordinates as a curve for SolidWorks. Its contour routine is adapted from <a href="https://github.com/ravi4ram/Bell-Nozzle">ravi4ram’s Bell-Nozzle</a>.</p>
+            <p>I designed the CAD geometry of an RCS nozzle in SolidWorks using Rao’s thrust-optimized parabolic method, targeting a 90%-length bell nozzle. This code adapts its contour routine is from github user ravi4ram’s open source <a href="https://github.com/ravi4ram/Bell-Nozzle">Bell-Nozzle</a> program.</p>
             <div class="gallery one"><figure><img src="../assets/projects/rcs-nozzle-cad.webp" alt="CAD model of a rectangular block with a nozzle at each end, two inlet fittings and two threaded holes" width="184" height="296" style="width: 184px; max-width: 100%; margin: auto"><figcaption>SolidWorks model of the RCS nozzle block</figcaption></figure></div>
             <p><a class="button" href="../assets/downloads/RCS_NOZZLE_WITH_BOLTS.SLDPRT" download>Download the SolidWorks part</a></p>
             <h2>Analysis tool</h2>
-            <p>A desktop interface plots mass flow rate, pressure drop, temperature drop and area ratio against inlet pressure, so changes to the feed line or requirements can be compared quickly.</p>
+            <p>A desktop interface includes plots of mass flow rate, pressure drop, temperature drop and area ratio against inlet pressure, so changes to the feed line or requirements can be compared quickly, and the nozzle geometry can be quickly changed with system requirements.</p>
             <h2>Run it</h2>
             <pre><code>git clone https://github.com/sawyerrooney/RocketTeamRCS
 cd RocketTeamRCS/Model
@@ -51,7 +51,7 @@ pip install numpy matplotlib
 python main.py</code></pre>
             <p><a class="button" href="https://github.com/sawyerrooney/RocketTeamRCS" target="_blank" rel="noopener">View the code on GitHub</a></p>
             <h2>Testing</h2>
-            <p>I designed test rigs to characterize SLA-printed photopolymer resin components and to experimentally evaluate predicted nozzle performance.</p>
+            <p>I designed test rigs to characterize SLA-printed photopolymer resin components and to experimentally evaluate predicted nozzle performance. These tests are still underway.</p>
         </article>
         <nav class="pager" aria-label="More projects">
             <a href="qr.html">Previous: QR polynomial solver</a>

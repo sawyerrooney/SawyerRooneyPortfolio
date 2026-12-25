@@ -29,14 +29,14 @@
     <main class="page">
         <div class="banner red"><h1>MNIST neural network</h1></div>
         <article class="prose">
-            <p class="lead">A handwritten digit classifier with the math written out in NumPy. I drew digits of my own to test it.</p>
+            <p class="lead">A handwritten digit classifier from scratch in NumPy. I also wrote pre-processing code to test it, most online drawing software can be imported and tested.</p>
             <div class="gallery five"><figure><img src="../assets/projects/mnist-1.webp" alt="Hand-drawn digit 5" width="240" height="240"><figcaption>Predicted 5</figcaption></figure><figure><img src="../assets/projects/mnist-2.webp" alt="Hand-drawn digit 9" width="240" height="240"><figcaption>Predicted 9</figcaption></figure><figure><img src="../assets/projects/mnist-5a.webp" alt="Hand-drawn digit 0" width="240" height="240"><figcaption>Predicted 0</figcaption></figure><figure><img src="../assets/projects/mnist-2b.webp" alt="Hand-drawn digit 8" width="240" height="240"><figcaption>Predicted 8</figcaption></figure><figure><img src="../assets/projects/mnist-5b.webp" alt="Hand-drawn digit 2" width="240" height="240"><figcaption>Predicted 2</figcaption></figure></div>
             <h2>How it works</h2>
             <ul>
                 <li>The network has 784 inputs (one per pixel), hidden layers of 128 and 64 nodes, and 10 outputs.</li>
-                <li>Weights use He initialization. Hidden layers use ReLU, and the output layer uses softmax.</li>
-                <li>Backpropagation minimizes cross-entropy loss with mini-batches of 32, a learning rate of 0.1 and 100 epochs.</li>
-                <li>Before predicting, a new image is cropped, scaled to fit a 20×20 box, centered on a 28×28 canvas and lightly blurred to resemble the MNIST training data.</li>
+                <li>Weights use He initialization. Hidden layers use ReLU, and the output layer uses softmax. This is standard practice for neural networks of this size/</li>
+                <li>Backpropagation minimizes cross-entropy loss (highly efficient for classification models) with mini-batches of 32, a learning rate of 0.1 and 100 epochs.</li>
+                <li>Before predicting, a new image is pre-processed to resemble the MNIST training data.</li>
             </ul>
             <h2>Run it</h2>
             <pre><code>git clone https://github.com/sawyerrooney/Projects
@@ -48,7 +48,7 @@ python testing.py --file 2025_10_21_0x1_Kleki.png</code></pre>
             <p><a class="button" href="https://github.com/sawyerrooney/Projects/tree/HEAD/MNIST%20Neural%20Network" target="_blank" rel="noopener">View the code on GitHub</a></p>
         </article>
         <nav class="pager" aria-label="More projects">
-            <a href="rocket-team.html">Previous: MIT Rocket Team</a>
+            <a href="rocket-team.html">Previous: MIT Rocket Team RCS</a>
             <a href="connect-4.html">Next: Connect-4 AI</a>
         </nav>
     </main>
