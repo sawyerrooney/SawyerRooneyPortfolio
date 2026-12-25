@@ -82,15 +82,3 @@
     // Redraw whenever images or fonts change the layout
     new ResizeObserver(draw).observe(course);
 })();
-
-// Flexes each gate the first time it scrolls into view, to show it can be clicked.
-(() => {
-    const seen = new IntersectionObserver((entries) => {
-        entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
-            target.classList.add("nudge");
-            seen.unobserve(target);
-        });
-    }, { threshold: 1, rootMargin: "0px 0px -15% 0px" });
-
-    document.querySelectorAll(".gate").forEach((gate) => seen.observe(gate));
-})();
