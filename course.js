@@ -123,7 +123,7 @@
             // Flakes are stored in page coordinates so they stay put while scrolling
             const x = f.x - window.scrollX;
             const y = f.y - window.scrollY;
-            ctx.fillStyle = `rgba(150, 185, 230, ${f.life * 0.7})`;
+            ctx.fillStyle = `rgba(185, 193, 204, ${f.life})`; // same grey as the ski tracks (#b9c1cc)
             ctx.beginPath();
             ctx.arc(x, y, f.r, 0, Math.PI * 2);
             ctx.fill();
