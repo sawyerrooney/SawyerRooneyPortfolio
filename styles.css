@@ -705,7 +705,42 @@ th:first-child {
     margin-top: 3rem;
     padding-top: 1rem;
     border-top: 2px solid var(--ink);
-    font-weight: 500;
+    font: 400 1.25rem / 1.4 Barlow, system-ui, sans-serif;
+}
+
+.pager a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+    text-decoration: none;
+}
+
+.pager a:hover {
+    color: var(--blue);
+}
+
+.pager a:last-child {
+    margin-left: auto;
+}
+
+/* Thin arrows that take the color of the link */
+.pager a:first-child::before,
+.pager a:last-child::after {
+    flex: none;
+    width: 2.25rem;
+    height: 0.75rem;
+    background: currentColor;
+    content: "";
+    mask: var(--arrow) center / contain no-repeat;
+}
+
+.pager a:first-child {
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 12' fill='none' stroke='black'%3E%3Cpath d='M36 6H1M6 1 1 6l5 5'/%3E%3C/svg%3E");
+}
+
+.pager a:last-child {
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 12' fill='none' stroke='black'%3E%3Cpath d='M0 6h35M30 1l5 5-5 5'/%3E%3C/svg%3E");
 }
 
 /* Marks text you still need to write */
