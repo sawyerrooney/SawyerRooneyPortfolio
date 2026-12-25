@@ -34,7 +34,7 @@
             <h2>How it works</h2>
             <ul>
                 <li>The network has 784 inputs (one per pixel), hidden layers of 128 and 64 nodes, and 10 outputs.</li>
-                <li>Weights use He initialization. Hidden layers use ReLU, and the output layer uses softmax. This is standard practice for neural networks of this size/</li>
+                <li>Weights use He initialization. Hidden layers use ReLU, and the output layer uses softmax. This was chosen based on standard practices for neural networks of this size.</li>
                 <li>Backpropagation minimizes cross-entropy loss (highly efficient for classification models) with mini-batches of 32, a learning rate of 0.1 and 100 epochs.</li>
                 <li>Before predicting, a new image is pre-processed to resemble the MNIST training data.</li>
             </ul>
