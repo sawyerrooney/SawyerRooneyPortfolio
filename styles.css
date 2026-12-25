@@ -951,8 +951,12 @@ body > footer {
 /* About page polish
    -------------------------------------------------------------------------- */
 
+.page.about-page {
+    max-width: 68rem;
+}
+
 .profile {
-    grid-template-columns: minmax(18rem, 22rem) 1fr;
+    grid-template-columns: minmax(20rem, 25rem) 1fr;
     gap: 3rem;
     align-items: start;
 }
@@ -961,6 +965,7 @@ body > footer {
     position: sticky;
     top: 1.5rem;
     aspect-ratio: 4 / 5;
+    border: 0;
     border-radius: 6px;
     overflow: hidden;
     box-shadow: 0 10px 24px -10px rgb(0 0 0 / 28%);
@@ -971,6 +976,11 @@ body > footer {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.profile .prose {
+    max-width: none;
+    margin: 0;
 }
 
 .prose .about-greeting {
@@ -988,7 +998,7 @@ body > footer {
     font-weight: 500;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
     .profile {
         grid-template-columns: 1fr;
         gap: 2rem;
@@ -997,7 +1007,7 @@ body > footer {
     .portrait {
         position: static;
         width: 100%;
-        max-width: 22rem;
+        max-width: 24rem;
         margin: auto;
     }
 }
