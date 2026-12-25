@@ -1096,29 +1096,7 @@ body > footer {
     }
 }
 
-.gate.nudge {
-    animation: nudge 1.1s ease-in-out 2;
-}
-
-li:nth-child(even) .gate.nudge {
-    animation-name: nudge-red;
-}
-
-@keyframes nudge {
-    35% { transform: skewX(-7deg); }
-    70% { transform: skewX(3deg); }
-}
-
-@keyframes nudge-red {
-    35% { transform: skewX(7deg); }
-    70% { transform: skewX(-3deg); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .gate.nudge {
-        animation: none;
-    }
-
     .gate,
     .gate h3,
     .peek {
