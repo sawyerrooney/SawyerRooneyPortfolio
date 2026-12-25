@@ -1040,7 +1040,8 @@ body > footer {
     }
 
     .portrait {
-        position: static;
+        position: relative;
+        top: auto;
         width: 100%;
         max-width: 24rem;
         margin: auto;
