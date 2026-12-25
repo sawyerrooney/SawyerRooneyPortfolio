@@ -1125,3 +1125,37 @@ li:nth-child(even) .gate.nudge {
         transition: none;
     }
 }
+
+/* Hint beside the first gate */
+.gate-hint {
+    position: absolute;
+    top: 4.4rem;
+    left: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 17rem;
+    color: var(--blue);
+    font: italic 800 1.5rem / 1.1 "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+.gate-hint::before {
+    content: "\2190";
+    font: 400 2.5rem / 1 Barlow, system-ui, sans-serif;
+}
+
+/* No room beside the gate on phones, so the hint sits above it */
+@media (max-width: 700px) {
+    .gate-hint {
+        position: static;
+        flex-direction: column-reverse;
+        gap: 0;
+        width: auto;
+        margin-bottom: 1.25rem;
+        text-align: center;
+    }
+
+    .gate-hint::before {
+        content: "\2193";
+    }
+}
