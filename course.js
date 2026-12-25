@@ -82,3 +82,96 @@
     // Redraw whenever images or fonts change the layout
     new ResizeObserver(draw).observe(course);
 })();
+
+// A light spray of snow behind the mouse in the Projects section, switched off over the gates.
+(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const course = document.querySelector(".course");
+    const gates = [...course.querySelectorAll(".gate")];
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5";
+    document.body.append(canvas);
+
+    let flakes = [];
+    let last = null;
+    let frameId = 0;
+    let previous = 0;
+
+    function size() {
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = canvas.clientWidth * ratio;
+        canvas.height = canvas.clientHeight * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function draw(time) {
+        const dt = Math.min((time - previous) / 1000, 0.05);
+        previous = time;
+        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+
+        // Each gate's area on screen, including its poles
+        const blocked = gates.map((gate) => {
+            const r = gate.getBoundingClientRect();
+            return { left: r.left - 14, right: r.right + 14, top: r.top - 16, bottom: r.bottom + 52 };
+        });
+
+        flakes = flakes.filter((f) => (f.life -= dt / 0.45) > 0);
+        flakes.forEach((f) => {
+            f.x += f.vx * dt;
+            f.y += f.vy * dt;
+            f.vx *= 0.93;
+            f.vy *= 0.93;
+            // Flakes are stored in page coordinates so they stay put while scrolling
+            const x = f.x - window.scrollX;
+            const y = f.y - window.scrollY;
+            if (blocked.some((b) => x > b.left && x < b.right && y > b.top && y < b.bottom)) return;
+            ctx.fillStyle = `rgba(150, 185, 230, ${f.life * 0.7})`;
+            ctx.beginPath();
+            ctx.arc(x, y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        frameId = flakes.length ? requestAnimationFrame(draw) : 0;
+    }
+
+    course.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || event.target.closest(".gate")) {
+            last = null;
+            return;
+        }
+
+        const point = { x: event.pageX, y: event.pageY };
+        if (last) {
+            const dx = point.x - last.x;
+            const dy = point.y - last.y;
+            const distance = Math.hypot(dx, dy);
+            if (distance < 4) return;
+
+            const heading = Math.atan2(dy, dx);
+            for (let i = 0; i < Math.min(distance / 12, 3); i++) {
+                const angle = heading + (Math.random() < 0.5 ? 1 : -1) * (1.2 + Math.random());
+                const speed = 15 + Math.random() * Math.min(distance, 30) * 1.5;
+                flakes.push({
+                    ...point,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    r: 1 + Math.random() * 1.5,
+                    life: 1,
+                });
+            }
+
+            if (!frameId && flakes.length) {
+                previous = performance.now();
+                frameId = requestAnimationFrame(draw);
+            }
+        }
+        last = point;
+    });
+
+    course.addEventListener("pointerleave", () => (last = null));
+    window.addEventListener("resize", size);
+    size();
+})();
