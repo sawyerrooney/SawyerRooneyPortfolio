@@ -83,19 +83,16 @@
     new ResizeObserver(draw).observe(course);
 })();
 
-// A light spray of snow behind the mouse in the Projects section, passing underneath the gates.
+// A light spray of snow behind the mouse in the Projects section, drawn underneath everything on the page.
 (() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const course = document.querySelector(".course");
-    const gates = [...course.querySelectorAll(".gate")];
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
     canvas.setAttribute("aria-hidden", "true");
-    canvas.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5";
+    canvas.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1";
     document.body.append(canvas);
-    // Lift the gates above the spray
-    gates.forEach((gate) => (gate.style.zIndex = 6));
 
     let flakes = [];
     let last = null;
